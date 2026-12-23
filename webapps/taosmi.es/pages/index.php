@@ -19,10 +19,10 @@ $this->pattern('/head', array(
     </header>
     <main>
         <?php foreach ($projects as $project) { ?>
-        <section data-scene="<?php echo htmlspecialchars($project['scene']) ?>">
+        <section<?php echo empty($project['image']) ? '' : ' class="wide"' ?> data-scene="<?php echo htmlspecialchars($project['scene']) ?>">
             <div class="media">
                 <?php if (!empty($project['image'])) { ?>
-                <img src="<?php echo htmlspecialchars($project['image']) ?>" alt="<?php echo htmlspecialchars($project['name']) ?>">
+                <img src="<?php echo htmlspecialchars($project['image']) ?>" alt="<?php echo htmlspecialchars($project['alt']) ?>" width="<?php echo $project['size'][0] ?>" height="<?php echo $project['size'][1] ?>">
                 <?php } elseif (!empty($project['art'])) {
                     $this->pattern($project['art']);
                 } elseif (!empty($project['code'])) { ?>
@@ -47,6 +47,6 @@ $this->pattern('/head', array(
     <footer>
         <a href="https://github.com/Taosmi">github.com/Taosmi</a>
     </footer>
-    <script src="/webapps/taosmi.es/statics/js/main.js?v=3"></script>
+    <script src="/webapps/taosmi.es/statics/js/main.js?v=4"></script>
 </body>
 </html>

@@ -172,8 +172,28 @@ section:nth-child(odd) .media {
     display: grid;
     justify-items: center;
 }
+/* The images are cut by the edge of the window, like the brain. */
+.wide {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+.wide:nth-child(odd) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+.wide .media {
+    margin-left: calc(var(--gutter) * -1);
+}
+.wide:nth-child(odd) .media {
+    margin-left: 0;
+    margin-right: calc(var(--gutter) * -1);
+}
 .media img {
-    border-radius: 10px;
+    border-radius: 0 14px 14px 0;
+    max-height: 78vh;
+    object-fit: cover;
+    width: 100%;
+}
+.wide:nth-child(odd) .media img {
+    border-radius: 14px 0 0 14px;
 }
 .art {
     display: block;
@@ -259,6 +279,15 @@ footer {
     }
     section .media, section:nth-child(odd) .media {
         order: 0;
+    }
+    .wide, .wide:nth-child(odd) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .wide .media, .wide:nth-child(odd) .media {
+        margin-inline: calc(var(--gutter) * -1);
+    }
+    .media img, .wide:nth-child(odd) .media img {
+        border-radius: 0;
     }
     .art {
         max-height: 44vh;
