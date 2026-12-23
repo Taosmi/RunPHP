@@ -18,6 +18,8 @@ Este repositorio incluye también la web [taosmi.es](https://www.taosmi.es), hec
 
 Añade una entrada en `webapps/taosmi.es/data/projects.php`. Para enseñar una captura, indica su dirección en `image`.
 
+Los ficheros de `pages/` son HTML sin PHP. Los datos los pide `statics/js/main.js` a la API: `/v1/projects` y `/v1/saying`.
+
 ## Cambios que afectan a código anterior
 
 - `eq()`, `ne()`, `gt()`, `lt()`, `ge()`, `le()` y `like()` devuelven una condición, no un texto SQL. Se usan igual en los filtros, pero ya no se pueden concatenar.

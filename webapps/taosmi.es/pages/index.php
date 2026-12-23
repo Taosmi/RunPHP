@@ -1,10 +1,17 @@
-<?php
-$projects = require(APP.'/data/projects.php');
-$this->pattern('/head', array(
-    'title' => 'Taosmi',
-    'description' => 'Los proyectos de Taosmi: '.implode(', ', array_column($projects, 'name')).'.'
-));
-?>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Taosmi</title>
+    <meta name="description" content="Los proyectos de Taosmi: videojuegos, cortos en 3D y software.">
+    <meta property="og:title" content="Taosmi">
+    <meta property="og:description" content="Los proyectos de Taosmi: videojuegos, cortos en 3D y software.">
+    <meta property="og:image" content="https://www.taosmi.es/webapps/taosmi.es/statics/imgs/brainTaosmiLogoBig.png">
+    <link rel="icon" type="image/svg+xml" href="/webapps/taosmi.es/statics/imgs/brain.svg">
+    <link rel="stylesheet" href="/webapps/taosmi.es/statics/main.css?v=8">
+    <script src="/webapps/taosmi.es/statics/js/main.js?v=6" defer></script>
+</head>
 <body>
     <svg id="trace" aria-hidden="true"><path></path></svg>
     <header class="hero" data-scene="home">
@@ -17,36 +24,26 @@ $this->pattern('/head', array(
             <figcaption id="author"></figcaption>
         </figure>
     </header>
-    <main>
-        <?php foreach ($projects as $project) { ?>
-        <section<?php echo empty($project['image']) ? '' : ' class="wide"' ?> data-scene="<?php echo htmlspecialchars($project['scene']) ?>">
-            <div class="media">
-                <?php if (!empty($project['image'])) { ?>
-                <img src="<?php echo htmlspecialchars($project['image']) ?>" alt="<?php echo htmlspecialchars($project['alt']) ?>" width="<?php echo $project['size'][0] ?>" height="<?php echo $project['size'][1] ?>">
-                <?php } elseif (!empty($project['art'])) {
-                    $this->pattern($project['art']);
-                } elseif (!empty($project['code'])) { ?>
-                <pre tabindex="0"><code><?php echo htmlspecialchars($project['code']) ?></code></pre>
-                <?php } ?>
-            </div>
-            <div class="text">
-                <h2>
-                    <?php echo htmlspecialchars($project['name']) ?>
-                    <?php if (!empty($project['subtitle'])) { ?>
-                    <small><?php echo htmlspecialchars($project['subtitle']) ?></small>
-                    <?php } ?>
-                </h2>
-                <p><?php echo htmlspecialchars($project['text']) ?></p>
-                <?php if (!empty($project['url'])) { ?>
-                <p><a href="<?php echo htmlspecialchars($project['url']) ?>"><?php echo htmlspecialchars($project['link']) ?></a></p>
-                <?php } ?>
-            </div>
-        </section>
-        <?php } ?>
-    </main>
+    <main id="projects"></main>
+    <p class="notice" id="notice" hidden>No se han podido cargar los proyectos. Vuelve a intentarlo dentro de un rato.</p>
+    <noscript><p class="notice">Activa JavaScript para ver los proyectos.</p></noscript>
     <footer>
         <a href="https://github.com/Taosmi">github.com/Taosmi</a>
     </footer>
-    <script src="/webapps/taosmi.es/statics/js/main.js?v=5"></script>
+
+    <!-- One project. The script fills a copy for each project of the API. -->
+    <template id="project">
+        <section>
+            <div class="media">
+                <img>
+                <pre tabindex="0"><code></code></pre>
+            </div>
+            <div class="text">
+                <h2><span class="name"></span> <small></small></h2>
+                <p class="description"></p>
+                <p class="link"><a></a></p>
+            </div>
+        </section>
+    </template>
 </body>
 </html>

@@ -1,7 +1,8 @@
 <?php
 
 /**
- * The projects shown on the home page, in order.
+ * The projects shown on the home page, in order. The page gets them from the API
+ * (/v1/projects).
  *
  *   name      A project name.
  *   subtitle  The second line of the name (optional).
@@ -10,8 +11,7 @@
  *   image     An image URL, for example a screenshot (optional).
  *   size      The width and the height of the image.
  *   alt       What the image shows, for those who cannot see it.
- *   art       A drawing to show when there is no image: /artGame or /artFilm (optional).
- *   code      A code sample to show when there is no image nor art (optional).
+ *   code      A code sample to show when there is no image (optional).
  *   url       A link to the project (optional).
  *   link      The text of the link (optional).
  */

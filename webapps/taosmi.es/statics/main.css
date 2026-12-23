@@ -135,11 +135,6 @@ a {
     top: 0;
     width: 100%;
 }
-/* The same width for the line and for the drawings it goes through. */
-.main {
-    stroke-width: var(--trace, 9px);
-    vector-effect: non-scaling-stroke;
-}
 #trace path {
     fill: none;
     stroke: var(--line);
@@ -189,12 +184,6 @@ section:nth-child(odd) .media {
 .wide:nth-child(odd) .media img {
     border-radius: 14px 0 0 14px;
 }
-.art {
-    display: block;
-    max-height: 70vh;
-    max-width: 560px;
-    width: 100%;
-}
 h2 {
     font-size: clamp(42px, 6vw, 84px);
     line-height: 1;
@@ -221,6 +210,11 @@ pre {
     max-width: 100%;
     overflow-x: auto;
     padding: 24px;
+}
+
+.notice {
+    padding: 72px var(--gutter) 0;
+    text-align: center;
 }
 
 footer {
@@ -275,9 +269,6 @@ footer {
     }
     .media img, .wide:nth-child(odd) .media img {
         border-radius: 0;
-    }
-    .art {
-        max-height: 44vh;
     }
     pre {
         padding: 18px;
