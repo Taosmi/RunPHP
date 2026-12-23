@@ -25,31 +25,31 @@ namespace runPHP {
     spl_autoload_register('\runPHP\loader');
 
     /**
-     * Function to be set as error handler. Turn the PHP errors into exceptions
-     * so the Front Controller can show the error page. The deprecation notices
-     * are only logged: they must not stop a page that works.
+     * Error function to set as error handler. Get the error information
+     * and show an HTML page with it.
      *
      * @param  integer  $code  A code error.
      * @param  string   $msg   A message error.
      * @param  string   $file  A file were an error happened.
      * @param  integer  $line  A line were an error happened.
-     * @return boolean         True if the error needs no further attention.
-     * @throws \ErrorException  If the error is not a deprecation notice.
+     * @param  array    $data  Context data of an error.
      */
-    function errorHandler ($code, $msg, $file = '', $line = 0) {
-        // Respect the @ operator and the error_reporting level.
-        if (!(error_reporting() & $code)) {
-            return true;
-        }
-        if ($code === E_DEPRECATED || $code === E_USER_DEPRECATED) {
-            Logger::warning('%s (%s:%d)', $msg, $file, $line);
-            return true;
-        }
-        throw new \ErrorException($msg, 0, $code, $file, $line);
+    function errorHandler ($code, $msg, $file = null, $line = null, $data = null) {
+        header('HTTP/1.1 500');
+        $error = array(
+            'msg' => __('Fatal Error!', 'system'),
+            'data' => array(
+                'code' => $code,
+                'message' => $msg,
+                'file' => $file,
+                'line' => $line,
+                'data' => $data
+            )
+        );
+        require(SYS.'/html/error.php');
+        exit();
     }
 
-    // Register an error handler. PHP messages never reach the visitor.
-    ini_set('display_errors', '0');
-    error_reporting(E_ALL);
-    set_error_handler('\runPHP\errorHandler');
+    // Register an error handler.
+    set_error_handler('\runPHP\errorHandler', E_ALL);
 }
