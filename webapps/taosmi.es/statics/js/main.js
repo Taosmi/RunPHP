@@ -1,65 +1,17 @@
-// Gets some data from the API.
-function get (url) {
-    return fetch(url, { headers: { 'Content-Type': 'application/json' } }).then(function (response) {
+// Loads and shows a random saying. Without it, the page is still complete.
+fetch('/v1/saying', { headers: { 'Content-Type': 'application/json' } })
+    .then(function (response) {
         if (!response.ok) {
             throw new Error(response.status);
         }
         return response.json();
-    });
-}
-
-// Shows a random saying. Without it, the page is still complete.
-get('/v1/saying').then(function (data) {
-    document.getElementById('quote').textContent = '«' + data.saying.quote + '»';
-    document.getElementById('author').textContent = data.saying.author;
-    document.getElementById('saying').hidden = false;
-}).catch(function () {});
-
-// Shows the projects.
-get('/v1/projects').then(function (data) {
-    data.projects.forEach(function (project) {
-        var section = projectSection(project);
-        document.getElementById('projects').appendChild(section);
-        watch(section);
-    });
-}).catch(function () {
-    document.getElementById('notice').hidden = false;
-});
-
-// Fills a copy of the project template. What a project does not have is removed.
-function projectSection (project) {
-    var section = document.getElementById('project').content.cloneNode(true).querySelector('section');
-    section.dataset.scene = project.scene;
-    section.querySelector('.name').textContent = project.name;
-    section.querySelector('.description').textContent = project.text;
-    fill(section, 'small', project.subtitle, function (small) {
-        small.textContent = project.subtitle;
-    });
-    fill(section, 'img', project.image, function (img) {
-        section.classList.add('wide');
-        img.width = project.size[0];
-        img.height = project.size[1];
-        img.alt = project.alt;
-        img.src = project.image;
-    });
-    fill(section, 'pre', project.code, function (pre) {
-        pre.querySelector('code').textContent = project.code;
-    });
-    fill(section, '.link', project.url, function (link) {
-        link.querySelector('a').href = project.url;
-        link.querySelector('a').textContent = project.link;
-    });
-    return section;
-}
-
-function fill (section, selector, value, write) {
-    var element = section.querySelector(selector);
-    if (value) {
-        write(element);
-    } else {
-        element.remove();
-    }
-}
+    })
+    .then(function (data) {
+        document.getElementById('quote').textContent = '«' + data.saying.quote + '»';
+        document.getElementById('author').textContent = data.saying.author;
+        document.getElementById('saying').hidden = false;
+    })
+    .catch(function () {});
 
 // The page takes the colours of the section in the middle of the screen.
 var scenes = new IntersectionObserver(function (entries) {
@@ -69,7 +21,9 @@ var scenes = new IntersectionObserver(function (entries) {
         }
     });
 }, { rootMargin: '-50% 0px -50% 0px' });
-scenes.observe(document.querySelector('.hero'));
+document.querySelectorAll('[data-scene]').forEach(function (section) {
+    scenes.observe(section);
+});
 
 // A line leaves the brain and goes through every project, like the circuits of
 // the logo. It is drawn while the visitor scrolls down.
@@ -154,14 +108,6 @@ function draw () {
 
 window.addEventListener('scroll', function () { requestAnimationFrame(draw); }, { passive: true });
 var resized = new ResizeObserver(layout);
-document.querySelectorAll('body, .brain, .saying').forEach(function (element) {
+document.querySelectorAll('body, .brain, .saying, .media > *, .text').forEach(function (element) {
     resized.observe(element);
 });
-
-// Follows a new section: its colours and its place in the line.
-function watch (section) {
-    scenes.observe(section);
-    section.querySelectorAll('.media > *, .text').forEach(function (element) {
-        resized.observe(element);
-    });
-}

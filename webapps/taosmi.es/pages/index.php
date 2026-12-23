@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Taosmi</title>
-    <meta name="description" content="Los proyectos de Taosmi: videojuegos, cortos en 3D y software.">
+    <meta name="description" content="Los proyectos de Taosmi: Last Oportunity, Cloe &amp; Dropi, RunPHP.">
     <meta property="og:title" content="Taosmi">
-    <meta property="og:description" content="Los proyectos de Taosmi: videojuegos, cortos en 3D y software.">
+    <meta property="og:description" content="Los proyectos de Taosmi: Last Oportunity, Cloe &amp; Dropi, RunPHP.">
     <meta property="og:image" content="https://www.taosmi.es/webapps/taosmi.es/statics/imgs/brainTaosmiLogoBig.png">
     <link rel="icon" type="image/svg+xml" href="/webapps/taosmi.es/statics/imgs/brain.svg">
-    <link rel="stylesheet" href="/webapps/taosmi.es/statics/main.css?v=8">
-    <script src="/webapps/taosmi.es/statics/js/main.js?v=6" defer></script>
+    <link rel="stylesheet" href="/webapps/taosmi.es/statics/main.css?v=9">
+    <script src="/webapps/taosmi.es/statics/js/main.js?v=7" defer></script>
 </head>
 <body>
     <svg id="trace" aria-hidden="true"><path></path></svg>
@@ -24,26 +24,48 @@
             <figcaption id="author"></figcaption>
         </figure>
     </header>
-    <main id="projects"></main>
-    <p class="notice" id="notice" hidden>No se han podido cargar los proyectos. Vuelve a intentarlo dentro de un rato.</p>
-    <noscript><p class="notice">Activa JavaScript para ver los proyectos.</p></noscript>
+    <main>
+        <!-- One section per project. data-scene sets its colours: night, sky or blue. -->
+        <section class="wide" data-scene="night">
+            <div class="media">
+                <img src="/webapps/taosmi.es/statics/imgs/last-oportunity.webp" alt="Un caballero junto a una caravana y un enemigo con una antorcha que lo persigue, en pixel art" width="900" height="640">
+            </div>
+            <div class="text">
+                <h2>Last Oportunity</h2>
+                <p>Un videojuego hecho con Godot. En marcha.</p>
+            </div>
+        </section>
+        <section class="wide" data-scene="sky">
+            <div class="media">
+                <img src="/webapps/taosmi.es/statics/imgs/cloe-dropi.webp" alt="Cloe y Dropi, con una linterna, en un aula de noche" width="1500" height="627">
+            </div>
+            <div class="text">
+                <h2>Cloe &amp; Dropi <small>y el caso del niño de los deberes</small></h2>
+                <p>Un corto en 3D hecho con Blender. En marcha.</p>
+            </div>
+        </section>
+        <section data-scene="blue">
+            <div class="media">
+                <pre tabindex="0"><code>class saying extends ApiController {
+
+    public function get ($params) {
+        $sayings = $this-&gt;repository('domain\Saying');
+        $sayings-&gt;paginate(1);
+        return new Response(array(
+            'saying' =&gt; $sayings-&gt;findOne(null, 'RAND()')
+        ));
+    }
+}</code></pre>
+            </div>
+            <div class="text">
+                <h2>RunPHP</h2>
+                <p>Un framework web en PHP. La lógica vive en una API REST y el HTML queda lo más limpio posible. Esta página funciona con él.</p>
+                <p><a href="https://github.com/Taosmi/RunPHP">Ver RunPHP en GitHub</a></p>
+            </div>
+        </section>
+    </main>
     <footer>
         <a href="https://github.com/Taosmi">github.com/Taosmi</a>
     </footer>
-
-    <!-- One project. The script fills a copy for each project of the API. -->
-    <template id="project">
-        <section>
-            <div class="media">
-                <img>
-                <pre tabindex="0"><code></code></pre>
-            </div>
-            <div class="text">
-                <h2><span class="name"></span> <small></small></h2>
-                <p class="description"></p>
-                <p class="link"><a></a></p>
-            </div>
-        </section>
-    </template>
 </body>
 </html>

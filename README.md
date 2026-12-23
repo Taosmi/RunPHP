@@ -16,9 +16,9 @@ Este repositorio incluye también la web [taosmi.es](https://www.taosmi.es), hec
 
 ## Añadir un proyecto a la web
 
-Añade una entrada en `webapps/taosmi.es/data/projects.php`. Para enseñar una captura, indica su dirección en `image`.
+Copia una `<section>` de `webapps/taosmi.es/pages/index.php` y cambia los textos y la imagen. Usa `class="wide"` si lleva imagen, y elige los colores con `data-scene`: `night`, `sky` o `blue`.
 
-Los ficheros de `pages/` son HTML sin PHP. Los datos los pide `statics/js/main.js` a la API: `/v1/projects` y `/v1/saying`.
+Los ficheros de `pages/` son HTML sin PHP. Lo que cambia, como la cita, lo pide `statics/js/main.js` a la API.
 
 ## Cambios que afectan a código anterior
 

@@ -212,12 +212,6 @@ pre {
     padding: 24px;
 }
 
-.notice {
-    margin: 0;
-    padding: 72px var(--gutter);
-    text-align: center;
-}
-
 footer {
     padding: 72px var(--gutter) 48px;
     position: relative;
