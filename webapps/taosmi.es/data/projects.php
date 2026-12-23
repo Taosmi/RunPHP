@@ -1,22 +1,38 @@
 <?php
 
 /**
- * The projects shown on the home page, in order. The first one is featured.
+ * The projects shown on the home page, in order.
  *
- *   name  A project name.
- *   text  A short description.
- *   url   A link to the project.
- *   link  The text of the link.
- *   tags  A list of technologies (optional).
- *   code  A code sample, shown only for the featured project (optional).
+ *   name      A project name.
+ *   subtitle  The second line of the name (optional).
+ *   text      A short description.
+ *   scene     The colours of the section: night, sky or blue.
+ *   image     An image URL, for example a screenshot (optional).
+ *   art       A drawing to show when there is no image (optional).
+ *   code      A code sample to show when there is no image nor art (optional).
+ *   url       A link to the project (optional).
+ *   link      The text of the link (optional).
  */
 return array(
     array(
+        'name' => 'Last Oportunity',
+        'text' => 'Un videojuego hecho con Godot. En marcha.',
+        'scene' => 'night',
+        'art' => '/artGame'
+    ),
+    array(
+        'name' => 'Cloe & Dropi',
+        'subtitle' => 'y el caso del niño de los deberes',
+        'text' => 'Un corto en 3D hecho con Blender. En marcha.',
+        'scene' => 'sky',
+        'art' => '/artFilm'
+    ),
+    array(
         'name' => 'RunPHP',
         'text' => 'Un framework web en PHP. La lógica vive en una API REST y el HTML queda lo más limpio posible. Esta página funciona con él.',
+        'scene' => 'blue',
         'url' => 'https://github.com/Taosmi/RunPHP',
         'link' => 'Ver RunPHP en GitHub',
-        'tags' => array('PHP 8', 'API REST', 'Licencia Apache 2.0'),
         'code' => <<<'CODE'
 class saying extends ApiController {
 

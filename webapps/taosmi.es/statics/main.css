@@ -18,48 +18,77 @@
     font-display: swap;
 }
 
+/* Registered, so they can change little by little. */
+@property --ground {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: #ffffff;
+}
+@property --ink {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: #12304a;
+}
+@property --line {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: #4297d5;
+}
+
+/* The whole page takes the colours of the section on screen. */
 :root {
     color-scheme: light dark;
+    --gutter: max(5vw, 24px);
+}
+body {
     --ground: #ffffff;
     --ink: #12304a;
-    --link: #1f66a8;
-    --band: #1c5c98;
-    --deep: #123f6b;
-    --gutter: max(5vw, 20px);
+    --line: #4297d5;
+    transition: --ground 0.7s, --ink 0.7s, --line 0.7s;
 }
 @media (prefers-color-scheme: dark) {
-    :root {
+    body {
         --ground: #0c1c2b;
         --ink: #e6f0f8;
-        --link: #7fc0ec;
-        --band: #164a7b;
-        --deep: #0a2f52;
     }
+}
+body[data-scene='night'] {
+    --ground: #0b2540;
+    --ink: #eaf4fc;
+    --line: #55b0e8;
+}
+body[data-scene='sky'] {
+    --ground: #bfe1f6;
+    --ink: #0f2c46;
+    --line: #1f6cb0;
+}
+body[data-scene='blue'] {
+    --ground: #1c5c98;
+    --ink: #ffffff;
+    --line: #9ed4f7;
 }
 
 * {
     box-sizing: border-box;
     min-width: 0;
 }
-html {
-    scroll-behavior: smooth;
-}
 body {
     background: var(--ground);
     color: var(--ink);
-    font: 19px/1.5 'Alegreya Sans', 'Segoe UI', system-ui, sans-serif;
+    font: 20px/1.5 'Alegreya Sans', 'Segoe UI', system-ui, sans-serif;
     margin: 0;
     overflow-x: clip;
+    position: relative;
 }
 img {
     height: auto;
     max-width: 100%;
 }
-h1, h2, h3, p, figure, blockquote {
+h1, h2, p, figure, blockquote {
     margin: 0;
 }
 a {
-    color: var(--link);
+    color: inherit;
     text-underline-offset: 0.2em;
 }
 :focus-visible {
@@ -67,52 +96,31 @@ a {
     outline-offset: 3px;
 }
 .button {
-    background: var(--band);
+    background: #1c5c98;
     border-radius: 6px;
     color: #fff;
-    display: inline-block;
     font-weight: 700;
     padding: 10px 20px;
     text-decoration: none;
 }
-.button:hover {
-    background: var(--deep);
-}
 
-/* Home: the logo. The brain is cut by the edge of the window. */
+/* The logo. The brain is cut by the edge of the window. */
 .hero {
     align-items: center;
     display: grid;
     gap: 5vw;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    min-height: min(88vh, 860px);
+    min-height: 100vh;
+    min-height: 100svh;
     overflow: hidden;
     padding-left: var(--gutter);
 }
-.intro {
-    padding-block: 48px;
-}
-.intro h1 {
+.hero h1 {
     line-height: 0;
-    margin-left: -1%;
-}
-.lead {
-    font-size: clamp(24px, 3vw, 36px);
-    line-height: 1.2;
-}
-.intro nav {
-    align-items: center;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px 28px;
-    margin-top: 28px;
-}
-.intro nav a:not(.button) {
-    padding-block: 10px;
 }
 .saying {
-    margin-top: 48px;
-    max-width: 32em;
+    margin-top: 32px;
+    max-width: 30em;
 }
 .saying blockquote {
     font-style: italic;
@@ -121,86 +129,90 @@ a {
     justify-self: end;
     margin-right: -6vw;
     max-width: none;
-    width: 52vw;
+    width: min(52vw, 86vh);
 }
 
-/* Home: the projects. */
-main[id] {
-    background: var(--band);
-    color: #fff;
-    padding: clamp(48px, 7vw, 96px) var(--gutter);
+/* The line that leaves the brain and goes through the projects. */
+#trace {
+    height: 100%;
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    width: 100%;
 }
-main[id] > h2 {
-    font-size: clamp(32px, 4vw, 48px);
-    line-height: 1.1;
+/* The same width for the line and for the drawings it goes through. */
+.main {
+    stroke-width: var(--trace, 9px);
+    vector-effect: non-scaling-stroke;
 }
-main[id] a {
-    color: #fff;
+#trace path {
+    fill: none;
+    stroke: var(--line);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: var(--trace, 9px);
 }
-.featured {
+
+/* The projects, one per screen. */
+section {
     align-items: center;
     display: grid;
-    gap: 40px 5vw;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    margin-top: 32px;
+    gap: 40px 7vw;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 90px var(--gutter);
+    position: relative;
 }
-.featured h3 {
-    font-size: clamp(26px, 3vw, 34px);
-    line-height: 1.2;
+section:nth-child(odd) .media {
+    order: 1;
 }
-.featured p, .projects p {
-    margin-top: 12px;
-    max-width: 34em;
+.media {
+    display: grid;
+    justify-items: center;
 }
-.tags {
-    color: #cfe5f6;
-    font-size: 17px;
+.media img {
+    border-radius: 10px;
 }
-main[id] .button {
-    background: #fff;
-    color: #123f6b;
-    margin-top: 24px;
+.art {
+    display: block;
+    max-height: 70vh;
+    max-width: 560px;
+    width: 100%;
 }
-main[id] .button:hover {
-    background: #dcecf8;
+h2 {
+    font-size: clamp(42px, 6vw, 84px);
+    line-height: 1;
+    overflow-wrap: break-word;
+}
+h2 small {
+    display: block;
+    font-size: 0.5em;
+    font-weight: 400;
+    line-height: 1.15;
+    margin-top: 0.25em;
+}
+.text p {
+    font-size: clamp(20px, 1.8vw, 25px);
+    margin-top: 20px;
+    max-width: 30em;
 }
 pre {
-    background: var(--deep);
-    border-radius: 8px;
-    font: 15px/1.6 ui-monospace, Consolas, Menlo, monospace;
+    background: #123f6b;
+    border-radius: 10px;
+    color: #fff;
+    font: 14px/1.6 ui-monospace, Consolas, Menlo, monospace;
     margin: 0;
+    max-width: 100%;
     overflow-x: auto;
     padding: 24px;
 }
-.featured figcaption {
-    color: #cfe5f6;
-    font-size: 16px;
-    margin-top: 10px;
-}
-.projects {
-    display: grid;
-    gap: 40px 5vw;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-    margin-top: 64px;
-}
-.projects h3 {
-    font-size: 24px;
-    line-height: 1.2;
-}
-.projects a {
-    display: inline-block;
-    padding-block: 10px;
-}
 
 footer {
-    padding: clamp(40px, 5vw, 72px) var(--gutter);
-}
-footer h2 {
-    font-size: clamp(26px, 3vw, 34px);
-    line-height: 1.2;
-}
-footer p {
-    margin-top: 8px;
+    padding: 72px var(--gutter) 48px;
+    position: relative;
+    text-align: center;
 }
 
 /* Error pages. */
@@ -226,35 +238,37 @@ footer p {
 
 @media (max-width: 640px) {
     .hero {
-        display: flex;
-        flex-direction: column-reverse;
-        gap: 0;
-        min-height: 0;
+        align-content: center;
+        gap: 56px;
+        grid-template-columns: minmax(0, 1fr);
         padding-right: var(--gutter);
     }
-    .intro {
-        padding-block: 24px 48px;
-        width: 100%;
-    }
-    .saying {
-        margin-top: 32px;
-    }
     .brain {
-        align-self: flex-end;
         margin-right: -22vw;
-        margin-top: 24px;
+        order: -1;
         width: 88vw;
     }
-    .featured {
+    .saying {
+        margin-top: 24px;
+    }
+    section {
+        align-content: center;
+        gap: 56px;
         grid-template-columns: minmax(0, 1fr);
+        padding-block: 72px;
+    }
+    section .media, section:nth-child(odd) .media {
+        order: 0;
+    }
+    .art {
+        max-height: 44vh;
     }
     pre {
-        font-size: 14px;
         padding: 18px;
     }
 }
 @media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
+    body {
+        transition: none;
     }
 }

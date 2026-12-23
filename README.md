@@ -16,7 +16,7 @@ Este repositorio incluye también la web [taosmi.es](https://www.taosmi.es), hec
 
 ## Añadir un proyecto a la web
 
-Añade una entrada en `webapps/taosmi.es/data/projects.php`. El primero de la lista sale destacado.
+Añade una entrada en `webapps/taosmi.es/data/projects.php`. Para enseñar una captura, indica su dirección en `image`.
 
 ## Cambios que afectan a código anterior
 
