@@ -112,3 +112,19 @@ msgstr "La query contra la persistencia ha fallado."
 #: D:\Moh\Docs\Projects\runPHP/runPHP/plugins/RepositoryPDO.php:197
 msgid "The repository has not a source table."
 msgstr "El repositorio no tiene una tabla origen asociada."
+
+#: runPHP/handlers.php run.php
+msgid "Fatal Error!"
+msgstr "¡Error grave!"
+
+#: run.php
+msgid "The page does not exist."
+msgstr "La página no existe."
+
+#: runPHP/ApiController.php
+msgid "No connection string defined"
+msgstr "No hay ninguna cadena de conexión definida"
+
+#: runPHP/Response.php
+msgid "The HTML pattern does not exist."
+msgstr "La plantilla HTML no existe."
