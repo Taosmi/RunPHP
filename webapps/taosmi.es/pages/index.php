@@ -9,7 +9,7 @@
     <meta property="og:description" content="Los proyectos de Taosmi: Last Oportunity, Cloe &amp; Dropi, RunPHP.">
     <meta property="og:image" content="https://www.taosmi.es/webapps/taosmi.es/statics/imgs/brainTaosmiLogoBig.png">
     <link rel="icon" type="image/svg+xml" href="/webapps/taosmi.es/statics/imgs/brain.svg">
-    <link rel="stylesheet" href="/webapps/taosmi.es/statics/main.css?v=11">
+    <link rel="stylesheet" href="/webapps/taosmi.es/statics/main.css?v=12">
     <script src="/webapps/taosmi.es/statics/js/main.js?v=7" defer></script>
 </head>
 <body>
