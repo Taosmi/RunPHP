@@ -97,14 +97,15 @@ a {
 }
 .hero h1 {
     display: flex;
+    gap: 1.3vw;
     line-height: 0;
     width: 74vw;
 }
 .hero h1 img {
-    flex: 3396 1 0;
+    flex: 4639 1 0;
 }
 .hero h1 .brain {
-    flex-grow: 1680;
+    flex-grow: 933;
 }
 .saying {
     margin-top: 50px;
