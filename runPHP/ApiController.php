@@ -158,7 +158,7 @@ abstract class ApiController {
     public function inputGet ($key) {
         // Parse the input data to avoid XSS attacks.
         if (isset($this->input[$key]) && is_scalar($this->input[$key])) {
-            return htmlentities(stripslashes(strip_tags((string) $this->input[$key], self::$TAGS_ALLOWED)), ENT_QUOTES);
+            return htmlspecialchars(stripslashes(strip_tags((string) $this->input[$key], self::$TAGS_ALLOWED)), ENT_QUOTES);
         }
         // If no input data, return null.
         return null;
