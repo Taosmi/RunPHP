@@ -2,3 +2,5 @@
 /.idea/
 /.buildpath
 /.project
+app.local.cfg
+/webapps/*/logs/

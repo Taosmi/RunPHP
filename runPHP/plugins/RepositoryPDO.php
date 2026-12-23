@@ -39,7 +39,7 @@ namespace runPHP\plugins {
         /**
          * @var array  The table primary keys.
          */
-        private $keys;
+        private $keys = array();
 
         /**
          * @var string  The fields to retrieve when querying.
@@ -60,14 +60,14 @@ namespace runPHP\plugins {
         public function __construct ($dsn, $object, $pks = null) {
             try {
                 // Get the DSN connection parameters.
-                list($resource, $user, $pwd) = explode(',', $dsn);
+                list($resource, $user, $pwd) = explode(',', $dsn, 3);
                 // Get the PDO resource.
                 $start = microtime(true);
                 $this->pdo = new PDO($resource, $user, $pwd);
                 $this->pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
                 Logger::repo('Connecting to the DDBB (' . $resource . ')', $start);
                 // Set the repository configuration.
-                $this->query('SET NAMES utf8');
+                $this->query('SET NAMES utf8mb4');
                 $this->object = $object;
                 $this->table = substr($object, strrpos($object, '\\') + 1);
                 // Set the primary keys.
@@ -114,7 +114,8 @@ namespace runPHP\plugins {
             // Set a basic SQL select query from a filter criteria.
             $sql = 'SELECT ' . $this->fields . ' FROM ' . $this->table;
             if ($filter) {
-                $sql .= ' WHERE '.$this->getFilterSQL($filter);
+                $data = array();
+                $sql .= ' WHERE '.$this->getFilterSQL($filter, $data);
             }
             if ($orderBy) {
                 $sql .= ' ORDER BY ' . $orderBy;
@@ -126,7 +127,7 @@ namespace runPHP\plugins {
                 $sql .= ' OFFSET '.$this->offset;
             }
             // Query and fetch the result.
-            $statement = $this->query($sql);
+            $statement = $this->query($sql, $data ?? null);
             if ($this->object) {
                 // Fetch the results as objects if it was previously set.
                 $statement->setFetchMode(PDO::FETCH_CLASS | PDO::FETCH_PROPS_LATE, $this->object);
@@ -141,7 +142,7 @@ namespace runPHP\plugins {
         }
 
         public function findOne ($filter = null, $orderBy = null) {
-            return current($this->find($filter, $orderBy));
+            return current($this->find($filter, $orderBy)) ?: null;
         }
 
         public function from ($resource) {
@@ -151,17 +152,18 @@ namespace runPHP\plugins {
 
         public function modify ($item, $filter = array(), $pkFilter = true) {
             // Set a basic update query.
-            $sql = 'UPDATE ' . $this->table . ' SET ' . $this->toQuery($item, $this->fields);
+            $data = array();
+            $sql = 'UPDATE ' . $this->table . ' SET ' . $this->toQuery($item, $data, $this->fields);
             // Add the primary keys filter criteria.
             if ($pkFilter) {
-                $filter = array_merge($filter, $this->getKeysFilter($item));
+                $filter = array_merge($filter ?: array(), $this->getKeysFilter($item));
             }
             // Transform the filter criteria into SQL.
             if ($filter) {
-                $sql .= ' WHERE '.$this->getFilterSQL($filter);
+                $sql .= ' WHERE '.$this->getFilterSQL($filter, $data);
             }
             // Query time.
-            $statement = $this->query($sql);
+            $statement = $this->query($sql, $data);
             // Reset the fields.
             $this->fields = '*';
             // Return the number of items updated.
@@ -169,8 +171,9 @@ namespace runPHP\plugins {
         }
 
         public function paginate ($limit, $offset = null) {
-            $this->limit = $limit;
-            $this->offset = $offset;
+            $this->limit = (int) $limit;
+            $this->offset = (int) $offset;
+            return $this;
         }
 
         public function query ($query, $data = null) {
@@ -200,17 +203,18 @@ namespace runPHP\plugins {
 
         public function remove ($item, $filter = array(), $pkFilter = true) {
             // Set a delete query.
+            $data = array();
             $sql = 'DELETE FROM ' . $this->table;
             // Add the primary keys filter criteria.
             if ($pkFilter) {
-                $filter = array_merge($filter, $this->getKeysFilter($item));
+                $filter = array_merge($filter ?: array(), $this->getKeysFilter($item));
             }
             // Transform the filter criteria into SQL.
             if ($filter) {
-                $sql .= ' WHERE '.$this->getFilterSQL($filter);
+                $sql .= ' WHERE '.$this->getFilterSQL($filter, $data);
             }
             // Query time.
-            $statement = $this->query($sql);
+            $statement = $this->query($sql, $data);
             // Return the number of items deleted.
             return $statement->rowCount();
         }
@@ -222,7 +226,7 @@ namespace runPHP\plugins {
 
         public function to ($object, $pks = null) {
             $this->object = $object;
-            $this->keys = $pks ? explode(',', $pks) : null;
+            $this->keys = $pks ? explode(',', $pks) : array();
             return $this;
         }
 
@@ -238,21 +242,34 @@ namespace runPHP\plugins {
             $this->pdo->rollBack();
         }
 
-        private function getFilterSQL ($filter, $join = ' AND ') {
+        /**
+         * Transform a filter criteria into SQL. The values are never part of the
+         * SQL: they are collected to be sent apart, as placeholders data.
+         *
+         * @param  array   $filter  A filter criteria.
+         * @param  array   $data    The placeholders data (output).
+         * @param  string  $join    The operator between conditions (optional).
+         * @return string           A SQL condition.
+         */
+        private function getFilterSQL ($filter, &$data, $join = ' AND ') {
             if (!$filter) {
                 return '';
             }
             $sql = array();
-            while (list($key, $value) = each($filter)) {
-                switch ($key) {
+            foreach ($filter as $key => $value) {
+                switch ((string) $key) {
                     case 'and':
-                        $sql[] = $this->getFilterSQL($value);
+                        $sql[] = $this->getFilterSQL($value, $data);
                         break;
                     case 'or':
-                        $sql[] = '('.$this->getFilterSQL($value, ' OR ').')';
+                        $sql[] = '('.$this->getFilterSQL($value, $data, ' OR ').')';
                         break;
                     default:
-                        $sql[] = $key . $value;
+                        if ($value instanceof Condition) {
+                            $data[] = $value->value;
+                            $value = $value->operator . ' ?';
+                        }
+                        $sql[] = $key . ' ' . $value;
                 }
             }
             return implode($join, $sql);
@@ -279,19 +296,21 @@ namespace runPHP\plugins {
          * the process.
          *
          * @param  object $item An item with public data.
+         * @param  array $data The placeholders data (output).
          * @param  string $fields The affected fields (optional: all by default).
          * @param  string $join The character in between pair of values (optional: comma by default).
          * @return string           A string with key - value pairs.
          */
-        private function toQuery ($item, $fields = null, $join = ',') {
+        private function toQuery ($item, &$data, $fields = null, $join = ',') {
             $query = '';
             // Get the keys. Apply the filter criteria if specified.
-            $keys = $fields
-                ? array_intersect(explode(',', $fields), array_keys(get_object_vars($item)))
+            $keys = $fields && $fields !== '*'
+                ? array_intersect(array_map('trim', explode(',', $fields)), array_keys(get_object_vars($item)))
                 : array_keys(get_object_vars($item));
             // Create the key - value pair string.
             foreach ($keys as $key) {
-                $query .= $key . '=\'' . $item->$key . '\'' . $join;
+                $data[] = $item->$key;
+                $query .= $key . '=?' . $join;
             }
             return rtrim($query, $join);
         }
@@ -300,73 +319,75 @@ namespace runPHP\plugins {
 
 namespace {
 
+    use runPHP\plugins\Condition;
+
     /**
      * Return an equal SQL condition.
      *
      * @param  string  $value  A value to be equal.
-     * @return string          An equal condition.
+     * @return Condition       An equal condition.
      */
     function eq ($value) {
-        return '=\''.$value.'\'';
+        return new Condition('=', $value);
     }
 
     /**
      * Return a not equal SQL condition.
      *
      * @param  string  $value  A value to compare.
-     * @return string          A not equal condition.
+     * @return Condition       A not equal condition.
      */
     function ne ($value) {
-        return '!=\''.$value.'\'';
+        return new Condition('!=', $value);
     }
 
     /**
      * Return a greater than SQL condition.
      *
      * @param  number  $value  A value to compare.
-     * @return string          A greater than condition.
+     * @return Condition       A greater than condition.
      */
     function gt ($value) {
-        return '> '.$value;
+        return new Condition('>', $value);
     }
 
     /**
      * Return a lower than SQL condition.
      *
      * @param  number  $value  A value to compare.
-     * @return string          A lower than condition.
+     * @return Condition       A lower than condition.
      */
     function lt ($value) {
-        return '< '.$value;
+        return new Condition('<', $value);
     }
 
     /**
      * Return a greater or equal SQL condition.
      *
      * @param  number  $value  A value to compare.
-     * @return string          A greater or equal condition.
+     * @return Condition       A greater or equal condition.
      */
     function ge ($value) {
-        return '>= '.$value;
+        return new Condition('>=', $value);
     }
 
     /**
      * Return a lower or equal SQL condition.
      *
      * @param  string  $value  A value to compare.
-     * @return string          A lower or equal condition.
+     * @return Condition       A lower or equal condition.
      */
     function le ($value) {
-        return '<= '.$value;
+        return new Condition('<=', $value);
     }
 
     /**
      * Return a string like SQL condition
      *
      * @param  string  $value  A value to compare.
-     * @return string          A string like condition.
+     * @return Condition       A string like condition.
      */
     function like ($value) {
-        return ' like \''.$value.'\'';
+        return new Condition('LIKE', $value);
     }
 }

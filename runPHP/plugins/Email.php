@@ -42,7 +42,7 @@ class Email {
             $headers.= "Content-type: text/html; charset=UTF-8\r\n";
         }
         // Set the from email direction.
-        $headers.= "From: $from\r\n";
+        $headers.= 'From: '.str_replace(array("\r", "\n"), '', $from)."\r\n";
         // Send the email.
         return mail($to, $subject, $content, $headers);
     }
@@ -69,7 +69,7 @@ class Email {
         $subject = substr($content, $start, $end);
         // Parse the dynamic data of the content.
         $content = preg_replace_callback('/\\$(\w+)/', function ($match) use ($dynData) {
-            return $dynData[$match[1]];
+            return $dynData[$match[1]] ?? '';
         }, $content);
         // Send the email.
         return self::send($dynData['from'], $dynData['to'], $subject, $content, true);

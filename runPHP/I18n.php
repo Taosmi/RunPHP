@@ -62,7 +62,7 @@ namespace runPHP {
          * @return string  The current locale or an empty string.
          */
         private static function setLocaleFromCookie () {
-            if (array_key_exists('language', $_COOKIE)) {
+            if (isset($_COOKIE['language']) && is_string($_COOKIE['language'])) {
                 return self::set($_COOKIE['language']);
             }
             return '';
@@ -84,7 +84,8 @@ namespace runPHP {
                 // Set the main locale.
                 if ($result) {
                     $locale = explode('-', current($lang[1]));
-                    $locale = $locale[0] . '_' . strtoupper($locale[1]);
+                    // Some browsers send only the language ('es' means 'es_ES').
+                    $locale = $locale[0] . '_' . strtoupper($locale[1] ?? $locale[0]);
                     return self::set($locale);
                 }
             }

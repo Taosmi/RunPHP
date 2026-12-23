@@ -83,8 +83,8 @@ class Logger {
             self::log('error', 'Program: '.basename($exception->getFile()). ' ('.$exception->getLine().')');
             if (!empty($exception->data)) {
                 $logTxt = '';
-                foreach (array_keys($exception->data) as $key) {
-                    $logTxt.= $key.': "'.$exception->data[$key].'", ';
+                foreach ($exception->data as $key => $value) {
+                    $logTxt.= $key.': "'.(is_array($value) ? json_encode($value) : $value).'", ';
                 }
                 self::log('error', $logTxt);
             }
@@ -290,7 +290,7 @@ class Logger {
             // If the time duration is higher than 60 seconds, use minutes.
             $format = '%.2f %s';
             $unit = 'min';
-            $time = floor($time / 60) + ($time % 60) / 100;
+            $time = floor($time / 60) + ((int) $time % 60) / 100;
         }
         // Return the formatted string.
         return sprintf($format, $time, $unit);

@@ -31,7 +31,8 @@ class Router {
      */
     public static function getRequest () {
         // Get the URL and the MIME type.
-        $uri = parse_url($_SERVER['REQUEST_URI']);
+        $uri = parse_url($_SERVER['REQUEST_URI']) ?: array();
+        $uri['path'] = $uri['path'] ?? '/';
         $ext = pathinfo($uri['path'], PATHINFO_EXTENSION);
         if ($ext) {
             $mime = 'application/'.$ext;
@@ -39,7 +40,7 @@ class Router {
         } else {
             $mime = array_key_exists('CONTENT_TYPE', $_SERVER)
                 ? current(explode(';', $_SERVER['CONTENT_TYPE']))
-                : current(explode(',', $_SERVER['HTTP_ACCEPT']));
+                : current(preg_split('/[,;]/', $_SERVER['HTTP_ACCEPT'] ?? 'text/html'));
             $url = $uri['path'];
         }
         // Get a controller for this request based on the MIME type.
@@ -48,15 +49,15 @@ class Router {
             case 'application/json':
             case 'application/xml':
                 $controller = self::getController(APIS, str_replace(APIS_PATH, '', $url));
-                $controllerClass = str_replace('/', '\\', substr($controller, strlen(APP) + 1));
-                $params = explode('/', substr(APIS.$url, strlen($controller) + 1));
+                $controllerClass = str_replace('/', '\\', substr((string) $controller, strlen(APP) + 1));
+                $params = explode('/', substr(APIS.$url, strlen((string) $controller) + 1));
                 break;
             // View controller (default).
             case 'text/html': case 'html':
             default:
                 $controller = self::getController(PAGES, $url);
                 $controllerClass = 'runPHP\\ViewController';
-                $params = explode('/', substr(PAGES.$url, strlen($controller) + 1));
+                $params = explode('/', substr(PAGES.$url, strlen((string) $controller) + 1));
         }
         // Return the request data.
         return array(
@@ -91,12 +92,12 @@ class Router {
             $pathParts = explode('/', $path);
             $bwPath = array_shift($pathParts);
             // Go across the directory hierarchy.
-            while (is_dir($root.$bwPath.DIRECTORY_SEPARATOR.current($pathParts))) {
+            while ($pathParts && is_dir($root.$bwPath.DIRECTORY_SEPARATOR.current($pathParts))) {
                 $bwPath.= DIRECTORY_SEPARATOR.array_shift($pathParts);
             }
             // Check if the file exist.
             $file = array_shift($pathParts);
-            if (file_exists($root.$bwPath.DIRECTORY_SEPARATOR.$file.'.php')) {
+            if ($file && file_exists($root.$bwPath.DIRECTORY_SEPARATOR.$file.'.php')) {
                 // Return the class/file name.
                 return $root.$bwPath.DIRECTORY_SEPARATOR.$file;
             }
@@ -113,14 +114,19 @@ class Router {
      * @return string                A controller path or null.
      */
     private static function getController ($ctrlFolder, $url) {
+        // Never leave the controllers folder.
+        if (in_array('..', explode('/', str_replace('\\', '/', $url)), true)) {
+            return null;
+        }
         // Get a controller.
         $ctrl = '';
         if (file_exists($ctrlFolder.$url.'.php')) {
             $ctrl = $ctrlFolder.$url;
         } else {
             // If the URL is a folder, try to get an index controller.
-            if (is_dir($ctrlFolder.$url) && file_exists($ctrlFolder.$url.'index.php')) {
-                $ctrl = $ctrlFolder.$url.'index';
+            $index = $ctrlFolder.rtrim($url, '/').'/index';
+            if (is_dir($ctrlFolder.$url) && file_exists($index.'.php')) {
+                $ctrl = $index;
             } else {
                 // If no controller, try to get a backward controller.
                 $ctrl = self::getBackwardPath($ctrlFolder, $url);

@@ -16,18 +16,10 @@ class saying extends ApiController {
      * @return Response        A response.
      */
     public function get ($params) {
-        // Get a saying repository.
-        $sayingRepo = $this->repository('domain\Saying');
-        // Get the total number of sayings.
-        $says = $sayingRepo->select('COUNT(*) as total')->to(null)->findOne();
-        // Get a random saying.
-        $randomId = mt_rand(1, $says['total']);
-        $saying = $sayingRepo->findOne(array(
-            'id' => eq($randomId)
-        ));
-        // Return the random saying.
+        $sayings = $this->repository('domain\Saying');
+        $sayings->paginate(1);
         return new Response(array(
-            'saying' => $saying
+            'saying' => $sayings->findOne(null, 'RAND()')
         ));
     }
 

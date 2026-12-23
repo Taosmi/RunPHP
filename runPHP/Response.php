@@ -74,7 +74,7 @@ class Response {
             echo '('.$pattern.')';
         } else {
             // Include the template file.
-            extract(array_merge($this->data, $data));
+            extract(array_merge($this->data ?? array(), $data));
             include($patternFile);
         }
     }
@@ -91,14 +91,18 @@ class Response {
             case 'json':
                 // Render the data structure as JSON by default.
                 Logger::sys(__('Rendering JSON response.', 'system'));
-                $this->data['_console'] = CONSOLE ? Logger::getLog() : '';
+                if (defined('CONSOLE') && CONSOLE) {
+                    $this->data['_console'] = Logger::getLog();
+                }
                 $this->renderJSON();
                 break;
             case 'application/xml':
             case 'xml':
                 // Render the data structure as XML.
                 Logger::sys(__('Rendering XML response.', 'system'));
-                $this->data['_console'] = CONSOLE ? Logger::getLog() : '';
+                if (defined('CONSOLE') && CONSOLE) {
+                    $this->data['_console'] = Logger::getLog();
+                }
                 $this->renderXML();
                 break;
             case 'text/html':
@@ -143,8 +147,8 @@ class Response {
             $url.= '?'.http_build_query($params);
         }
         // Set the HTML redirection headers.
-        header('HTTP/1.1 302 found');
-        header('Location: '.$url);
+        $this->statusCode = 302;
+        $this->headers[] = 'Location: '.$url;
         // Return this response.
         return $this;
     }
@@ -167,14 +171,17 @@ class Response {
      */
     private function renderHTML () {
         // Set the HTTP status code and headers.
-        header('HTTP/1.1 '.$this->statusCode);
-        header('Content-Type: text/html');
+        http_response_code($this->statusCode);
+        header('Content-Type: text/html; charset=UTF-8');
         $this->setHeaders();
         // Extract the data and include the view file.
-        extract($this->data);
-        include($this->file);
+        extract($this->data ?? array());
+        // A redirection has no file.
+        if ($this->file) {
+            include($this->file);
+        }
         // Show the HTML console.
-        if (CONSOLE) {
+        if (defined('CONSOLE') && CONSOLE) {
             require(SYS.'/html/console.php');
         }
     }
@@ -183,7 +190,7 @@ class Response {
      * Render the response as JSON.
      */
     private function renderJSON () {
-        header('HTTP/1.1 '.$this->statusCode);
+        http_response_code($this->statusCode);
         header('Content-Type: application/json');
         $this->setHeaders();
         if ($this->data) {
@@ -195,7 +202,7 @@ class Response {
      * Render the response as XML. (WIP)
      */
     private function renderXML () {
-        header('HTTP/1.1 '.$this->statusCode);
+        http_response_code($this->statusCode);
         header('Content-Type: application/xml');
         $this->setHeaders();
         echo 'WIP: XML view not available.';

@@ -57,7 +57,12 @@ abstract class ApiController {
         $this->repos = $repos;
         // Get the request input data.
         if ($request['mime'] === 'application/json' && $request['method'] != 'GET') {
-            parse_str(file_get_contents('php://input'), $this->input);
+            // Read a JSON body, or a form body as the older clients send it.
+            $body = file_get_contents('php://input');
+            $this->input = json_decode($body, true);
+            if (!is_array($this->input)) {
+                parse_str($body, $this->input);
+            }
         } else {
             $this->input = $_REQUEST;
         }
@@ -74,7 +79,7 @@ abstract class ApiController {
      */
     public function main ($params = array()) {
         switch ($this->request['method']) {
-            case 'GET':
+            case 'GET': case 'HEAD':
                 Logger::sys('Running an API GET method.');
                 return $this->get($params);
             case 'PUT':
@@ -87,7 +92,7 @@ abstract class ApiController {
                 Logger::sys('Running an API DELETE method.');
                 return $this->delete($params);
             default:
-                throw new RunException(500, __('The HTTP verb used is not available.'), array(
+                throw new RunException(405, __('The HTTP verb used is not available.'), array(
                     'code' => 'RPP-020',
                     'helpLink' => 'http://runphp.taosmi.es/faq/rpp020'
                 ));
@@ -152,8 +157,8 @@ abstract class ApiController {
      */
     public function inputGet ($key) {
         // Parse the input data to avoid XSS attacks.
-        if (array_key_exists($key, $this->input)) {
-            return htmlentities(stripslashes(strip_tags($this->input[$key], self::$TAGS_ALLOWED)), ENT_QUOTES);
+        if (isset($this->input[$key]) && is_scalar($this->input[$key])) {
+            return htmlentities(stripslashes(strip_tags((string) $this->input[$key], self::$TAGS_ALLOWED)), ENT_QUOTES);
         }
         // If no input data, return null.
         return null;
@@ -188,15 +193,16 @@ abstract class ApiController {
             // Get a generic repository.
             $repo = new RepositoryPDO($connectString, $className, $pks);
         }
-        // Set the parameters from the request.
+        // Set the parameters from the request. They end up in the SQL query, so
+        // only field names and whole numbers are allowed.
         $fields = $this->inputGet('fields');
-        if ($fields) {
+        if ($fields && preg_match('/^\w+(\s*,\s*\w+)*$/', $fields)) {
             $repo->select($fields);
         }
         $limit = $this->inputGet('limit');
         $offset = $this->inputGet('offset');
-        if ($limit){
-            $repo->paginate($limit, $offset);
+        if ($limit && ctype_digit($limit)) {
+            $repo->paginate($limit, $offset && ctype_digit($offset) ? $offset : null);
         }
         return $repo;
     }
