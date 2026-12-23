@@ -104,16 +104,16 @@ a {
     text-decoration: none;
 }
 
-/* The logo. The brain is cut by the edge of the window. */
+/* The logo. */
 .hero {
     align-items: center;
     display: grid;
     gap: 5vw;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: 44vw auto;
+    justify-content: center;
     min-height: 100vh;
     min-height: 100svh;
-    overflow: hidden;
-    padding-left: var(--gutter);
+    padding-inline: var(--gutter);
 }
 .hero h1 {
     line-height: 0;
@@ -126,10 +126,7 @@ a {
     font-style: italic;
 }
 .brain {
-    justify-self: end;
-    margin-right: -6vw;
-    max-width: none;
-    width: min(52vw, 86vh);
+    width: min(25vw, 50vh);
 }
 
 /* The line that leaves the brain and goes through the projects. */
@@ -172,7 +169,7 @@ section:nth-child(odd) .media {
     display: grid;
     justify-items: center;
 }
-/* The images are cut by the edge of the window, like the brain. */
+/* The images are cut by the edge of the window. */
 .wide {
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
 }
@@ -261,12 +258,11 @@ footer {
         align-content: center;
         gap: 56px;
         grid-template-columns: minmax(0, 1fr);
-        padding-right: var(--gutter);
     }
     .brain {
-        margin-right: -22vw;
+        justify-self: center;
         order: -1;
-        width: 88vw;
+        width: 48vw;
     }
     .saying {
         margin-top: 24px;
