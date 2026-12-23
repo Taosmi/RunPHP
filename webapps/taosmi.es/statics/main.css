@@ -104,29 +104,32 @@ a {
     text-decoration: none;
 }
 
-/* The logo. */
+/* The logo: both images have the same height. */
 .hero {
-    align-items: center;
+    align-content: center;
     display: grid;
-    gap: 5vw;
-    grid-template-columns: 44vw auto;
-    justify-content: center;
+    justify-items: center;
     min-height: 100vh;
     min-height: 100svh;
-    padding-inline: var(--gutter);
 }
 .hero h1 {
+    display: flex;
     line-height: 0;
+    width: 74vw;
+}
+.hero h1 img {
+    flex: 3396 1 0;
+}
+.hero h1 .brain {
+    flex-grow: 1680;
 }
 .saying {
-    margin-top: 32px;
-    max-width: 30em;
+    margin-top: 50px;
+    max-width: min(30em, 44vw);
+    text-align: center;
 }
 .saying blockquote {
     font-style: italic;
-}
-.brain {
-    width: min(25vw, 50vh);
 }
 
 /* The line that leaves the brain and goes through the projects. */
@@ -254,18 +257,12 @@ footer {
 }
 
 @media (max-width: 640px) {
-    .hero {
-        align-content: center;
-        gap: 56px;
-        grid-template-columns: minmax(0, 1fr);
-    }
-    .brain {
-        justify-self: center;
-        order: -1;
-        width: 48vw;
+    .hero h1 {
+        width: calc(100vw - var(--gutter) * 2);
     }
     .saying {
-        margin-top: 24px;
+        margin-top: 72px;
+        max-width: calc(100vw - var(--gutter) * 2);
     }
     section {
         align-content: center;

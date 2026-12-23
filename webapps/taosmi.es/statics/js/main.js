@@ -81,7 +81,7 @@ function layout () {
     });
     trace.setAttribute('d', path);
     // As wide as the lines of the brain.
-    document.body.style.setProperty('--trace', Math.max(5, Math.min(9, brain.clientWidth / 75)) + 'px');
+    document.body.style.setProperty('--trace', Math.max(4, Math.min(9, brain.clientWidth / 75)) + 'px');
     // The height reached at each length of the line.
     var length = trace.getTotalLength();
     steps = [];

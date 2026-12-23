@@ -8,14 +8,14 @@ $this->pattern('/head', array(
 <body>
     <svg id="trace" aria-hidden="true"><path></path></svg>
     <header class="hero" data-scene="home">
-        <div>
-            <h1><img src="/webapps/taosmi.es/statics/imgs/taosmi.svg" alt="Taosmi" width="3396" height="900"></h1>
-            <figure class="saying" id="saying" hidden>
-                <blockquote id="quote"></blockquote>
-                <figcaption id="author"></figcaption>
-            </figure>
-        </div>
-        <img class="brain" src="/webapps/taosmi.es/statics/imgs/brain.svg" alt="" width="1680" height="1800">
+        <h1>
+            <img class="brain" src="/webapps/taosmi.es/statics/imgs/brain.svg" alt="" width="1680" height="1800">
+            <img src="/webapps/taosmi.es/statics/imgs/taosmi.svg" alt="Taosmi" width="3396" height="900">
+        </h1>
+        <figure class="saying" id="saying" hidden>
+            <blockquote id="quote"></blockquote>
+            <figcaption id="author"></figcaption>
+        </figure>
     </header>
     <main>
         <?php foreach ($projects as $project) { ?>
@@ -47,6 +47,6 @@ $this->pattern('/head', array(
     <footer>
         <a href="https://github.com/Taosmi">github.com/Taosmi</a>
     </footer>
-    <script src="/webapps/taosmi.es/statics/js/main.js?v=4"></script>
+    <script src="/webapps/taosmi.es/statics/js/main.js?v=5"></script>
 </body>
 </html>
