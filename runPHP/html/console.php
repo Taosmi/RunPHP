@@ -25,27 +25,27 @@
             <?php switch ($logItem['level']) {
                 case 'repo': ?>
                 <td style="background-color:#953FA1 ; padding:5px 0px; text-align:center; vertical-align:top;">Repository</td>
-                <td style="color:#fff; padding:5px;"><pre style="margin:0px;"><?php echo $logItem['msg'] ?></pre></td>
+                <td style="color:#fff; padding:5px;"><pre style="margin:0px;"><?php echo htmlspecialchars($logItem['msg']) ?></pre></td>
                 <?php break; case 'error': ?>
                 <td style="background-color:#B72F09 ; padding:5px 0px; text-align:center; vertical-align:top;">Error</td>
-                <td style="color:#fff; padding:5px;"><?php echo str_replace('\n', '<br/>', $logItem['msg']) ?></td>
+                <td style="color:#fff; padding:5px;"><?php echo nl2br(htmlspecialchars($logItem['msg'])) ?></td>
                 <?php break; case 'debug': ?>
                 <td style="background-color:#47740D ; padding:5px 0px; text-align:center; vertical-align:top;">Log</td>
-                <td style="color:#fff; padding:5px;"><?php echo str_replace('\n', '<br/>', $logItem['msg']) ?></td>
+                <td style="color:#fff; padding:5px;"><?php echo nl2br(htmlspecialchars($logItem['msg'])) ?></td>
                 <?php break; case 'memory': ?>
                 <td style="background-color:#D28C00; padding:5px 0px; text-align:center; vertical-align:top;">Memory</td>
-                <td style="color:#fff; padding:5px;"><?php echo $logItem['msg'] ?></td>
+                <td style="color:#fff; padding:5px;"><?php echo htmlspecialchars($logItem['msg']) ?></td>
                 <?php break; case 'system': ?>
                 <td style="background-color:#555; padding:5px 0px; text-align:center; vertical-align:top;">System</td>
-                <td style="color:#999999; padding:5px;"><?php echo str_replace('\n', '<br/>', $logItem['msg']) ?></td>
+                <td style="color:#999999; padding:5px;"><?php echo nl2br(htmlspecialchars($logItem['msg'])) ?></td>
                 <?php break; case 'time': ?>
                 <td style="background-color:#3769A0; padding:5px 0px; text-align:center; vertical-align:top;">Time</td>
-                <td style="color:#fff; padding:5px;"><?php echo $logItem['msg'] ?></td>
+                <td style="color:#fff; padding:5px;"><?php echo htmlspecialchars($logItem['msg']) ?></td>
                 <?php break; case 'warning': ?>
                 <td style="background-color:#47740D ; padding:5px 0px; text-align:center; vertical-align:top;">Warning</td>
-                <td style="color:#fff; padding:5px;"><?php echo str_replace('\n', '<br/>', $logItem['msg']) ?></td>
+                <td style="color:#fff; padding:5px;"><?php echo nl2br(htmlspecialchars($logItem['msg'])) ?></td>
                 <?php break; default: ?>
-                <td style="padding:5px 0px; text-align:center; vertical-align:top;"><?php echo $logItem['type'] ?></td>
+                <td style="padding:5px 0px; text-align:center; vertical-align:top;"><?php echo $logItem['level'] ?></td>
                 <td style="color:#fff; padding:5px;">Unknown type of log.</td>
             <?php } ?>
             </tr>

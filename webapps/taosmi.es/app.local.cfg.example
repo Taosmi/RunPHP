@@ -1,0 +1,5 @@
+; Copy this file as app.local.cfg and fill in the database data.
+; Its values replace the ones in app.cfg.
+
+[REPOS]
+connection = 'mysql:host=HOST;dbname=DATABASE,USER,PASSWORD'

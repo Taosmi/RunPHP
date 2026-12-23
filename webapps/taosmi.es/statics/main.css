@@ -1,31 +1,238 @@
-
+/* Only the regular weight is available: the titles stand out by their size. */
 @font-face {
     font-family: 'SegoeUINormal';
-    src: url('/webapps/taosmi.es/static/fonts/segoe-ui-72888-webfont.eot');
-    src: url('/webapps/taosmi.es/static/fonts/segoe-ui-72888-webfont.eot?#iefix') format('embedded-opentype'),
-         url('/webapps/taosmi.es/static/fonts/segoe-ui-72888-webfont.woff') format('woff'),
-         url('/webapps/taosmi.es/static/fonts/segoe-ui-72888-webfont.ttf') format('truetype'),
-         url('/webapps/taosmi.es/static/fonts/segoe-ui-72888-webfont.svg#SegoeUINormal') format('svg');
-    font-weight: normal;
+    src: url('fonts/segoe-ui-72888-webfont.woff') format('woff');
+    font-display: swap;
 }
 
-.logo {
-    padding-top: 250px;
-    text-align: center;
+/* Registered, so they can change little by little. */
+@property --ground {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: #ffffff;
 }
-.logo img {
-    width: 74%;
+@property --ink {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: #12304a;
+}
+@property --line {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: #4297d5;
 }
 
-.saying {
-    display: none;
-    font-family: SegoeUINormal, sans-serif;
-    margin-top: 50px;
-    text-align: center;
+/* The whole page takes the colours of the section on screen. */
+:root {
+    color-scheme: light;
+    --gutter: max(5vw, 24px);
 }
-.saying p {
+body {
+    --ground: #ffffff;
+    --ink: #12304a;
+    --line: #4297d5;
+    transition: --ground 0.7s, --ink 0.7s, --line 0.7s;
+}
+body[data-scene='night'] {
+    --ground: #0b2540;
+    --ink: #eaf4fc;
+    --line: #55b0e8;
+}
+body[data-scene='sky'] {
+    --ground: #bfe1f6;
+    --ink: #0f2c46;
+    --line: #1f6cb0;
+}
+body[data-scene='blue'] {
+    --ground: #1c5c98;
+    --ink: #ffffff;
+    --line: #9ed4f7;
+}
+
+* {
+    box-sizing: border-box;
+    min-width: 0;
+}
+body {
+    background: var(--ground);
+    color: var(--ink);
+    font: 18px/1.5 SegoeUINormal, 'Segoe UI', sans-serif;
+    margin: 0;
+    overflow-x: clip;
+    position: relative;
+}
+img {
+    height: auto;
+    max-width: 100%;
+}
+h1, h2, p, figure, blockquote {
     margin: 0;
 }
-.saying p#quote {
+h1, h2 {
+    font-weight: 400;
+}
+a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+}
+:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+}
+
+/* The logo: both images have the same height. */
+.hero {
+    align-content: center;
+    display: grid;
+    justify-items: center;
+    min-height: 100vh;
+    min-height: 100svh;
+}
+.hero h1 {
+    display: flex;
+    gap: 1.3vw;
+    line-height: 0;
+    width: 74vw;
+}
+.hero h1 img {
+    flex: 4639 1 0;
+}
+.hero h1 .brain {
+    flex-grow: 933;
+}
+.saying {
+    margin-top: 50px;
+    max-width: min(30em, 44vw);
+    text-align: center;
+}
+.saying blockquote {
     font-style: italic;
+}
+
+/* The line that leaves the brain and goes through the projects. */
+#trace {
+    height: 100%;
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    width: 100%;
+}
+#trace path {
+    fill: none;
+    stroke: var(--line);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: var(--trace, 9px);
+}
+
+/* The projects, one per screen. */
+section {
+    align-items: center;
+    display: grid;
+    gap: 40px 7vw;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 90px var(--gutter);
+    position: relative;
+}
+section:nth-child(odd) .media {
+    order: 1;
+}
+.media {
+    display: grid;
+    justify-items: center;
+}
+/* The images are cut by the edge of the window. */
+.wide {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+.wide:nth-child(odd) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+.wide .media {
+    margin-left: calc(var(--gutter) * -1);
+}
+.wide:nth-child(odd) .media {
+    margin-left: 0;
+    margin-right: calc(var(--gutter) * -1);
+}
+.media img {
+    border-radius: 0 14px 14px 0;
+    max-height: 78vh;
+    object-fit: cover;
+    width: 100%;
+}
+.wide:nth-child(odd) .media img {
+    border-radius: 14px 0 0 14px;
+}
+h2 {
+    font-size: clamp(42px, 5.6vw, 84px);
+    line-height: 1;
+    overflow-wrap: break-word;
+}
+h2 small {
+    display: block;
+    font-size: 0.5em;
+    font-weight: 400;
+    line-height: 1.15;
+    margin-top: 0.25em;
+}
+.text p {
+    font-size: clamp(18px, 1.6vw, 22px);
+    margin-top: 20px;
+    max-width: 30em;
+}
+pre {
+    background: #123f6b;
+    border-radius: 10px;
+    color: #fff;
+    font: 14px/1.6 ui-monospace, Consolas, Menlo, monospace;
+    margin: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 24px;
+}
+
+footer {
+    padding: 72px var(--gutter) 48px;
+    position: relative;
+    text-align: center;
+}
+
+@media (max-width: 640px) {
+    .hero h1 {
+        width: calc(100vw - var(--gutter) * 2);
+    }
+    .saying {
+        margin-top: 72px;
+        max-width: calc(100vw - var(--gutter) * 2);
+    }
+    section {
+        align-content: center;
+        gap: 56px;
+        grid-template-columns: minmax(0, 1fr);
+        padding-block: 72px;
+    }
+    section .media, section:nth-child(odd) .media {
+        order: 0;
+    }
+    .wide, .wide:nth-child(odd) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .wide .media, .wide:nth-child(odd) .media {
+        margin-inline: calc(var(--gutter) * -1);
+    }
+    .media img, .wide:nth-child(odd) .media img {
+        border-radius: 0;
+    }
+    pre {
+        padding: 18px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    body {
+        transition: none;
+    }
 }

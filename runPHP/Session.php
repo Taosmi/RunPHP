@@ -28,6 +28,7 @@ class Session {
      * The session ID will be regenerated.
      */
     public static function authorize () {
+        self::start(true);
         // Erase previous session data and regenerate the session ID.
         $_SESSION = array();
         session_regenerate_id(true);
@@ -43,7 +44,7 @@ class Session {
      * @return array         The session data requested or null.
      */
     public static function get ($key) {
-        return self::isAuthorized() ? $_SESSION[$key] : null;
+        return self::isAuthorized() ? ($_SESSION[$key] ?? null) : null;
     }
 
     /**
@@ -61,7 +62,8 @@ class Session {
      * @return boolean  True if the user is authorized, otherwise false.
      */
     public static function isAuthorized () {
-        if (array_key_exists('fingerprint', $_SESSION)) {
+        self::start();
+        if (isset($_SESSION['fingerprint'])) {
             return ($_SESSION['fingerprint'] === self::getFingerPrint());
         }
         return false;
@@ -84,6 +86,7 @@ class Session {
      * method must be executed before any header is sent to the browser.
      */
     public static function unauthorized () {
+        self::start();
         // Erase the session cookie.
         if (isset($_COOKIE[session_name()])) {
             $ckData = session_get_cookie_params();
@@ -91,9 +94,32 @@ class Session {
         }
         // Erase the session and the session data.
         $_SESSION = array();
-        session_destroy();
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            session_destroy();
+        }
     }
 
+
+    /**
+     * Start the PHP session. The visitors without a session get no cookie until
+     * they need one.
+     *
+     * @param boolean  $create  Create the session if there is none (optional).
+     */
+    private static function start ($create = false) {
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            return;
+        }
+        session_name('rid');
+        if ($create || isset($_COOKIE['rid'])) {
+            session_start(array(
+                'cookie_httponly' => true,
+                'cookie_samesite' => 'Lax',
+                'cookie_secure' => ($_SERVER['HTTPS'] ?? 'off') !== 'off',
+                'use_strict_mode' => true
+            ));
+        }
+    }
 
     /**
      * Retrieve the finger print for the current user.
@@ -101,6 +127,6 @@ class Session {
      * @return string  The current finger print.
      */
     private static function getFingerPrint () {
-        return sha1(APP.$_SERVER['HTTP_USER_AGENT'].$_SERVER['REMOTE_ADDR']);
+        return sha1(APP.($_SERVER['HTTP_USER_AGENT'] ?? '').$_SERVER['REMOTE_ADDR']);
     }
 }

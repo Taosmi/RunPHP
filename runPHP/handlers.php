@@ -51,5 +51,5 @@ namespace runPHP {
     }
 
     // Register an error handler.
-    set_error_handler('\runPHP\errorHandler', E_ALL | E_STRICT);
+    set_error_handler('\runPHP\errorHandler', E_ALL);
 }

@@ -7,7 +7,7 @@
 </head>
 <body>
     <div class="error">
-        <h1><?php echo $error['msg']?></h1>
+        <h1><?php echo htmlspecialchars($error['msg']) ?></h1>
         <h2>
             <?php _e('There was an error that prevents normal operation of the website.', 'system') ?>
             <br/>
@@ -17,7 +17,7 @@
         <p><?php _e('Details', 'system') ?></p>
         <p>
             <?php foreach ($error['data'] as $key => $value) { ?>
-                <?php echo $key ?>: <?php echo $value ?><br/>
+                <?php echo htmlspecialchars($key.': '.(is_array($value) ? json_encode($value) : $value)) ?><br/>
             <?php } ?>
         </p>
         <?php } ?>

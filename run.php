@@ -29,19 +29,28 @@ date_default_timezone_set('UTC');
 define('SYS', 'runPHP');
 define('SYS_LOCALES', SYS.'/locales');
 define('WEBAPPS', 'webapps');
-define('APP', WEBAPPS.DIRECTORY_SEPARATOR.$_SERVER['SERVER_NAME']);
+// The 'www.' prefix is optional: both addresses share the same application.
+$host = strtolower($_SERVER['SERVER_NAME']);
+$app = is_dir(WEBAPPS.DIRECTORY_SEPARATOR.$host) ? $host : preg_replace('/^www\./', '', $host);
+define('APP', WEBAPPS.DIRECTORY_SEPARATOR.basename($app));
 // Set auto-load and error handlers.
 require(SYS.'/handlers.php');
 // Load the I18N framework domain.
 I18n::loadDomain('system', SYS_LOCALES);
-// Session initialization.
-session_name('rid');
-session_start();
+// Defaults, in case the request fails before they are known.
+$cfg = array();
+$request = array('mime' => 'text/html');
 
 try {
 
     // Get and check the application configuration file.
-    $cfg = parse_ini_file(APP.DIRECTORY_SEPARATOR.'app.cfg', true);
+    $cfgFile = APP.DIRECTORY_SEPARATOR.'app.cfg';
+    $cfg = is_file($cfgFile) ? parse_ini_file($cfgFile, true) : array();
+    // Private settings (passwords) live in a file that is never committed.
+    $localFile = APP.DIRECTORY_SEPARATOR.'app.local.cfg';
+    if ($cfg && is_file($localFile)) {
+        $cfg = array_replace_recursive($cfg, parse_ini_file($localFile, true) ?: array());
+    }
     if (!$cfg) {
         throw new RunException(500, __('The configuration file is not available.', 'system'), array(
             'code' => 'RPP-001',
@@ -80,7 +89,7 @@ try {
         ));
     }
     // Load and run a controller.
-    $controller =  new $request['ctrlClass']($request, $cfg['REPOS']);
+    $controller = new $request['ctrlClass']($request, $cfg['REPOS'] ?? array());
     $response = $controller->main($request['params']);
     if (!$response) {
         throw new RunException(500, __('No response is available from the server.'), array(
@@ -91,18 +100,28 @@ try {
     // Render the response.
     $response->render($request['mime']);
 
-} catch (RunException $exception) {
+} catch (\Throwable $exception) {
+
+    // Any other PHP error is handled as an internal server error.
+    if (!$exception instanceof RunException) {
+        $exception = new RunException(500, __('Fatal Error!', 'system'), array(
+            'message' => $exception->getMessage(),
+            'file' => $exception->getFile(),
+            'line' => $exception->getLine()
+        ));
+    }
 
     // Log the error exception.
     Logger::error($exception);
     // Use an HTML error page.
     $file = $exception->httpStatus === 404 ? 'notFoundError' : 'error';
-    $path = file_exists(ERROR_PAGES.'/'.$file.'.php') ? ERROR_PAGES : SYS.'/html';
+    $path = defined('ERROR_PAGES') && file_exists(ERROR_PAGES.'/'.$file.'.php') ? ERROR_PAGES : SYS.'/html';
     // Create an error response.
     $response = new Response(array(
         'error' => array(
             'msg' => $exception->msg,
-            'data' => $exception->data,
+            // The details are only for developers.
+            'data' => !empty($cfg['LOGS']['debug']) ? $exception->data : null
         )
     ), $exception->httpStatus);
     // Render the error.
@@ -111,6 +130,8 @@ try {
 }
 
 // Flush the log.
-Logger::flush($cfg['LOGS']['path']);
+if (isset($cfg['LOGS']['path'])) {
+    Logger::flush($cfg['LOGS']['path']);
+}
 // End the script.
 exit();

@@ -35,7 +35,7 @@ class DataVal {
      */
     public static function alpha ($value) {
         return filter_var($value, FILTER_VALIDATE_REGEXP, array(
-            'options' => array('regexp' => '/^[\w\d-:\,\.]+$/')
+            'options' => array('regexp' => '/^[\w\-:,.]+$/')
         ));
     }
 
