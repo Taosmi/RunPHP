@@ -1,20 +1,7 @@
+/* Only the regular weight is available: the titles stand out by their size. */
 @font-face {
-    font-family: 'Alegreya Sans';
-    src: url('fonts/alegreya-sans-latin-400-normal.woff2') format('woff2');
-    font-weight: 400;
-    font-display: swap;
-}
-@font-face {
-    font-family: 'Alegreya Sans';
-    src: url('fonts/alegreya-sans-latin-400-italic.woff2') format('woff2');
-    font-weight: 400;
-    font-style: italic;
-    font-display: swap;
-}
-@font-face {
-    font-family: 'Alegreya Sans';
-    src: url('fonts/alegreya-sans-latin-700-normal.woff2') format('woff2');
-    font-weight: 700;
+    font-family: 'SegoeUINormal';
+    src: url('fonts/segoe-ui-72888-webfont.woff') format('woff');
     font-display: swap;
 }
 
@@ -69,7 +56,7 @@ body[data-scene='blue'] {
 body {
     background: var(--ground);
     color: var(--ink);
-    font: 20px/1.5 'Alegreya Sans', 'Segoe UI', system-ui, sans-serif;
+    font: 18px/1.5 SegoeUINormal, 'Segoe UI', sans-serif;
     margin: 0;
     overflow-x: clip;
     position: relative;
@@ -80,6 +67,9 @@ img {
 }
 h1, h2, p, figure, blockquote {
     margin: 0;
+}
+h1, h2 {
+    font-weight: 400;
 }
 a {
     color: inherit;
@@ -93,7 +83,6 @@ a {
     background: #1c5c98;
     border-radius: 6px;
     color: #fff;
-    font-weight: 700;
     padding: 10px 20px;
     text-decoration: none;
 }
@@ -185,7 +174,7 @@ section:nth-child(odd) .media {
     border-radius: 14px 0 0 14px;
 }
 h2 {
-    font-size: clamp(42px, 6vw, 84px);
+    font-size: clamp(42px, 5.6vw, 84px);
     line-height: 1;
     overflow-wrap: break-word;
 }
@@ -197,7 +186,7 @@ h2 small {
     margin-top: 0.25em;
 }
 .text p {
-    font-size: clamp(20px, 1.8vw, 25px);
+    font-size: clamp(18px, 1.6vw, 22px);
     margin-top: 20px;
     max-width: 30em;
 }
