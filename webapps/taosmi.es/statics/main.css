@@ -37,7 +37,7 @@
 
 /* The whole page takes the colours of the section on screen. */
 :root {
-    color-scheme: light dark;
+    color-scheme: light;
     --gutter: max(5vw, 24px);
 }
 body {
@@ -45,12 +45,6 @@ body {
     --ink: #12304a;
     --line: #4297d5;
     transition: --ground 0.7s, --ink 0.7s, --line 0.7s;
-}
-@media (prefers-color-scheme: dark) {
-    body {
-        --ground: #0c1c2b;
-        --ink: #e6f0f8;
-    }
 }
 body[data-scene='night'] {
     --ground: #0b2540;

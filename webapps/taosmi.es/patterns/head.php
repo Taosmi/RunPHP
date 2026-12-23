@@ -11,5 +11,5 @@
     <meta property="og:image" content="https://www.taosmi.es/webapps/taosmi.es/statics/imgs/brainTaosmiLogoBig.png">
     <?php } ?>
     <link rel="icon" type="image/svg+xml" href="/webapps/taosmi.es/statics/imgs/brain.svg">
-    <link rel="stylesheet" href="/webapps/taosmi.es/statics/main.css?v=6">
+    <link rel="stylesheet" href="/webapps/taosmi.es/statics/main.css?v=7">
 </head>
