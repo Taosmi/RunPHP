@@ -73,79 +73,67 @@ blockquote {
     font-style: italic;
 }
 
-/* The projects take the room left under the saying, as wide as the logo. */
+/* The projects take the room left under the saying. */
 main {
     container-type: size;
-    flex: 1 0 88px;
-    margin: 22px auto 0;
-    max-height: 196px;
+    flex: 1 0 92px;
+    margin: 18px auto 0;
+    max-height: 230px;
     max-width: 1000px;
     width: 74%;
 }
-.cards {
+.projects {
     display: grid;
     gap: 18px;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
     height: 100%;
 }
-.card {
-    background: var(--ground);
+.project {
+    align-items: center;
     border-radius: 12px;
-    color: var(--ink);
+    color: inherit;
     display: flex;
-    overflow: hidden;
+    gap: 14px;
+    justify-content: center;
+    min-height: 0;
     text-decoration: none;
-    transition: transform 0.25s;
 }
-.card:hover {
-    transform: translateY(-4px);
-}
-.night {
-    --ground: #0b2540;
-    --ink: #eaf4fc;
-}
-.sky {
-    --ground: #bfe1f6;
-    --ink: #0f2c46;
-}
-.blue {
-    --ground: #1c5c98;
-    --ink: #fff;
-}
+/* A circle that fades into the page. */
 .media {
+    aspect-ratio: 1;
     flex: none;
+    height: 100%;
+    max-height: 116px;
+    mask-image: radial-gradient(closest-side, #000 68%, transparent);
     overflow: hidden;
-    position: relative;
-    width: 30%;
+    transition: transform 0.4s ease;
+}
+.project:hover .media, .project:focus-visible .media {
+    transform: scale(1.08);
 }
 .media > * {
+    display: block;
     height: 100%;
-    inset: 0;
-    position: absolute;
     width: 100%;
 }
 .media img {
     object-fit: cover;
 }
-.night img {
-    object-position: 22% 80%;
+.game img {
+    object-position: 17% 50%;
+    transform: scale(1.45);
+    transform-origin: 50% 88%;
 }
-.sky img {
-    object-position: 27% 50%;
+.film img {
+    object-position: 22% 50%;
 }
 pre {
-    background: #123f6b;
+    align-content: center;
+    background: #1c5c98;
     color: #fff;
-    font: 8px/1.5 ui-monospace, Consolas, Menlo, monospace;
-    overflow: hidden;
-    padding: 10px 12px;
-}
-.text {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    justify-content: center;
-    padding: 6px 14px;
+    font: 7px/1.5 ui-monospace, Consolas, Menlo, monospace;
+    padding-left: 16%;
 }
 h2 {
     font-size: 20px;
@@ -157,40 +145,28 @@ h2 small {
     line-height: 1.3;
 }
 .text p {
+    color: #45637c;
     font-size: 13px;
     line-height: 1.3;
-    margin-top: 4px;
+    margin-top: 2px;
 }
 
-/* With enough room, the image goes on top. */
-@container (min-height: 175px) and (min-width: 700px) {
-    .card {
+/* With enough room, the name goes under the circle. */
+@container (min-height: 170px) and (min-width: 700px) {
+    .project {
         flex-direction: column;
+        gap: 6px;
+        justify-content: start;
     }
     .media {
-        flex: 1;
-        width: 100%;
-    }
-    .night img {
-        object-position: 50% 75%;
-    }
-    .sky img {
-        object-position: 50% 40%;
-    }
-    pre {
-        font-size: 9px;
-        padding: 12px 16px;
+        height: calc(100% - 66px);
+        max-height: none;
     }
     .text {
-        flex: none;
-        height: 88px;
-        padding: 0 16px;
+        text-align: center;
     }
-    h2 {
-        font-size: 20px;
-    }
-    h2 small, .text p {
-        font-size: 13px;
+    pre {
+        font-size: 8px;
     }
 }
 
@@ -205,23 +181,21 @@ h2 small {
         height: calc(12px + 3lh);
     }
     main {
-        flex-basis: 218px;
-        margin-top: 10px;
-        max-height: 218px;
-        width: min(320px, 100%);
+        flex-basis: 222px;
+        margin-top: 8px;
+        max-height: 250px;
+        width: min(300px, 100%);
     }
-    .media {
-        width: 25%;
-    }
-    .cards {
-        gap: 8px;
+    .projects {
+        gap: 6px;
         grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: repeat(3, minmax(0, 1fr));
+    }
+    .project {
+        justify-content: start;
     }
     h2 {
         font-size: 18px;
-    }
-    .text p {
-        margin-top: 2px;
     }
 }
 @media (prefers-reduced-motion: reduce) {

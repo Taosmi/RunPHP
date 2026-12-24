@@ -9,7 +9,7 @@
     <meta property="og:description" content="Los proyectos de Taosmi: Last Oportunity, Cloe &amp; Dropi, RunPHP.">
     <meta property="og:image" content="https://www.taosmi.es/webapps/taosmi.es/statics/imgs/brainTaosmiLogoBig.png">
     <link rel="icon" type="image/svg+xml" href="/webapps/taosmi.es/statics/imgs/brain.svg">
-    <link rel="stylesheet" href="/webapps/taosmi.es/statics/main.css?v=15">
+    <link rel="stylesheet" href="/webapps/taosmi.es/statics/main.css?v=16">
     <noscript><style>.later { opacity: 1; visibility: visible; }</style></noscript>
 </head>
 <body>
@@ -27,27 +27,27 @@
         </div>
     </header>
     <main class="later" id="projects">
-        <!-- One card per project. The class sets its colours: night, sky or blue. -->
-        <div class="cards">
-            <a class="card night" href="#">
+        <!-- One link per project. The class game or film places its image. -->
+        <div class="projects">
+            <a class="project game" href="#">
                 <div class="media">
                     <img src="/webapps/taosmi.es/statics/imgs/last-oportunity.webp" alt="Un caballero junto a una caravana y un enemigo con una antorcha que lo persigue, en pixel art" width="900" height="640">
                 </div>
                 <div class="text">
                     <h2>Last Oportunity</h2>
-                    <p>Un videojuego hecho con Godot. En marcha.</p>
+                    <p>Un videojuego hecho con Godot.</p>
                 </div>
             </a>
-            <a class="card sky" href="#">
+            <a class="project film" href="#">
                 <div class="media">
                     <img src="/webapps/taosmi.es/statics/imgs/cloe-dropi.webp" alt="Cloe y Dropi, con una linterna, en un aula de noche" width="1500" height="627">
                 </div>
                 <div class="text">
                     <h2>Cloe &amp; Dropi <small>y el caso del niño de los deberes</small></h2>
-                    <p>Un corto en 3D hecho con Blender. En marcha.</p>
+                    <p>Un corto en 3D hecho con Blender.</p>
                 </div>
             </a>
-            <a class="card blue" href="https://github.com/Taosmi/RunPHP">
+            <a class="project" href="https://github.com/Taosmi/RunPHP">
                 <div class="media">
                     <pre aria-hidden="true">class saying extends ApiController {
 
