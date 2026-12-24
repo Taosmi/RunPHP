@@ -9,7 +9,7 @@
     <meta property="og:description" content="Los proyectos de Taosmi: Last Oportunity, Cloe &amp; Dropi, RunPHP.">
     <meta property="og:image" content="https://www.taosmi.es/webapps/taosmi.es/statics/imgs/brainTaosmiLogoBig.png">
     <link rel="icon" type="image/svg+xml" href="/webapps/taosmi.es/statics/imgs/brain.svg">
-    <link rel="stylesheet" href="/webapps/taosmi.es/statics/main.css?v=13">
+    <link rel="stylesheet" href="/webapps/taosmi.es/statics/main.css?v=14">
     <noscript><style>.later { opacity: 1; visibility: visible; }</style></noscript>
 </head>
 <body>
@@ -36,7 +36,6 @@
                 <div class="text">
                     <h2>Last Oportunity</h2>
                     <p>Un videojuego hecho con Godot. En marcha.</p>
-                    <span class="more">Ver el proyecto</span>
                 </div>
             </a>
             <a class="card sky" href="#">
@@ -46,7 +45,6 @@
                 <div class="text">
                     <h2>Cloe &amp; Dropi <small>y el caso del niño de los deberes</small></h2>
                     <p>Un corto en 3D hecho con Blender. En marcha.</p>
-                    <span class="more">Ver el proyecto</span>
                 </div>
             </a>
             <a class="card blue" href="https://github.com/Taosmi/RunPHP">
@@ -64,8 +62,7 @@
                 </div>
                 <div class="text">
                     <h2>RunPHP</h2>
-                    <p>Un framework web en PHP. Esta página funciona con él.</p>
-                    <span class="more">Ver el proyecto</span>
+                    <p>Un framework web en PHP.</p>
                 </div>
             </a>
         </div>
