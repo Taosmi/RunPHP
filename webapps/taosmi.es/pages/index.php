@@ -9,44 +9,47 @@
     <meta property="og:description" content="Los proyectos de Taosmi: Last Oportunity, Cloe &amp; Dropi, RunPHP.">
     <meta property="og:image" content="https://www.taosmi.es/webapps/taosmi.es/statics/imgs/brainTaosmiLogoBig.png">
     <link rel="icon" type="image/svg+xml" href="/webapps/taosmi.es/statics/imgs/brain.svg">
-    <link rel="stylesheet" href="/webapps/taosmi.es/statics/main.css?v=12">
-    <script src="/webapps/taosmi.es/statics/js/main.js?v=7" defer></script>
+    <link rel="stylesheet" href="/webapps/taosmi.es/statics/main.css?v=18">
+    <noscript><style>.later { opacity: 1; visibility: visible; }</style></noscript>
 </head>
 <body>
-    <svg id="trace" aria-hidden="true"><path></path></svg>
-    <header class="hero" data-scene="home">
+    <!-- First the logo alone, then the saying and then the projects. See main.js. -->
+    <header>
         <h1>
             <img class="brain" src="/webapps/taosmi.es/statics/imgs/brain.svg" alt="" width="1680" height="1800">
             <img src="/webapps/taosmi.es/statics/imgs/taosmi.svg" alt="Taosmi" width="3396" height="732">
         </h1>
-        <figure class="saying" id="saying" hidden>
-            <blockquote id="quote"></blockquote>
-            <figcaption id="author"></figcaption>
-        </figure>
+        <div class="later" id="saying">
+            <figure>
+                <blockquote id="quote"></blockquote>
+                <figcaption id="author"></figcaption>
+            </figure>
+        </div>
     </header>
-    <main>
-        <!-- One section per project. data-scene sets its colours: night, sky or blue. -->
-        <section class="wide" data-scene="night">
-            <div class="media">
-                <img src="/webapps/taosmi.es/statics/imgs/last-oportunity.webp" alt="Un caballero junto a una caravana y un enemigo con una antorcha que lo persigue, en pixel art" width="900" height="640">
-            </div>
-            <div class="text">
-                <h2>Last Oportunity</h2>
-                <p>Un videojuego hecho con Godot. En marcha.</p>
-            </div>
-        </section>
-        <section class="wide" data-scene="sky">
-            <div class="media">
-                <img src="/webapps/taosmi.es/statics/imgs/cloe-dropi.webp" alt="Cloe y Dropi, con una linterna, en un aula de noche" width="1500" height="627">
-            </div>
-            <div class="text">
-                <h2>Cloe &amp; Dropi <small>y el caso del niño de los deberes</small></h2>
-                <p>Un corto en 3D hecho con Blender. En marcha.</p>
-            </div>
-        </section>
-        <section data-scene="blue">
-            <div class="media">
-                <pre tabindex="0"><code>class saying extends ApiController {
+    <main class="later" id="projects">
+        <!-- One link per project. The class game or film places its image. -->
+        <div class="projects">
+            <a class="project game" href="#">
+                <div class="media">
+                    <img src="/webapps/taosmi.es/statics/imgs/last-oportunity.webp" alt="Un caballero junto a una caravana y un enemigo con una antorcha que lo persigue, en pixel art" width="900" height="640">
+                </div>
+                <div class="text">
+                    <h2>Last Oportunity</h2>
+                    <p>Un videojuego hecho con Godot.</p>
+                </div>
+            </a>
+            <a class="project film" href="#">
+                <div class="media">
+                    <img src="/webapps/taosmi.es/statics/imgs/cloe-dropi.webp" alt="Cloe y Dropi, con una linterna, en un aula de noche" width="1500" height="627">
+                </div>
+                <div class="text">
+                    <h2>Cloe &amp; Dropi <small>y el caso del niño de los deberes</small></h2>
+                    <p>Un corto en 3D hecho con Blender.</p>
+                </div>
+            </a>
+            <a class="project framework" href="https://github.com/Taosmi/RunPHP">
+                <div class="media">
+                    <pre aria-hidden="true">class saying extends ApiController {
 
     public function get ($params) {
         $sayings = $this-&gt;repository('domain\Saying');
@@ -55,17 +58,15 @@
             'saying' =&gt; $sayings-&gt;findOne(null, 'RAND()')
         ));
     }
-}</code></pre>
-            </div>
-            <div class="text">
-                <h2>RunPHP</h2>
-                <p>Un framework web en PHP. La lógica vive en una API REST y el HTML queda lo más limpio posible. Esta página funciona con él.</p>
-                <p><a href="https://github.com/Taosmi/RunPHP">Ver RunPHP en GitHub</a></p>
-            </div>
-        </section>
+}</pre>
+                </div>
+                <div class="text">
+                    <h2>RunPHP</h2>
+                    <p>Un framework web en PHP.</p>
+                </div>
+            </a>
+        </div>
     </main>
-    <footer>
-        <a href="https://github.com/Taosmi">github.com/Taosmi</a>
-    </footer>
+    <script src="/webapps/taosmi.es/statics/js/main.js?v=8"></script>
 </body>
 </html>
