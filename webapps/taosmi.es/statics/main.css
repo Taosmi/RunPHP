@@ -33,22 +33,14 @@ h1, h2, p, figure, blockquote, pre {
     outline-offset: 3px;
 }
 
-/* What shows up later: it opens its own space, so the logo moves up smoothly. */
+/* What shows up later has its place from the start, so nothing moves. */
 .later {
-    display: grid;
-    grid-template-rows: 0fr;
     opacity: 0;
-    transition: grid-template-rows 1s ease, opacity 1s ease 0.2s, visibility 0s 1s;
+    transition: opacity 1.2s ease;
     visibility: hidden;
 }
-.later > * {
-    min-height: 0;
-    overflow: hidden;
-}
 .later.shown {
-    grid-template-rows: 1fr;
     opacity: 1;
-    transition-delay: 0s, 0.2s, 0s;
     visibility: visible;
 }
 
@@ -58,10 +50,6 @@ h1 {
     gap: 1.8%;
     line-height: 0;
     margin: 0 auto;
-    transition: width 1s ease;
-    width: 74vw;
-}
-.complete h1 {
     width: min(74vw, 96vh);
 }
 h1 img {
@@ -73,6 +61,8 @@ h1 .brain {
 }
 figure {
     margin: 0 auto;
+    /* Always the same height, whatever the saying: two lines and the author. */
+    height: calc(26px + 3lh);
     max-width: 38em;
     padding-top: 26px;
     text-align: center;
@@ -170,10 +160,11 @@ h2 small {
         font-size: 16px;
         padding-block: 20px;
     }
-    h1, .complete h1 {
+    h1 {
         width: 100%;
     }
     figure {
+        height: calc(22px + 4lh);
         padding-top: 22px;
     }
     .cards {

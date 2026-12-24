@@ -10,7 +10,7 @@
     <meta property="og:image" content="https://www.taosmi.es/webapps/taosmi.es/statics/imgs/brainTaosmiLogoBig.png">
     <link rel="icon" type="image/svg+xml" href="/webapps/taosmi.es/statics/imgs/brain.svg">
     <link rel="stylesheet" href="/webapps/taosmi.es/statics/main.css?v=13">
-    <noscript><style>.later { grid-template-rows: 1fr; opacity: 1; visibility: visible; }</style></noscript>
+    <noscript><style>.later { opacity: 1; visibility: visible; }</style></noscript>
 </head>
 <body>
     <!-- First the logo alone, then the saying and then the projects. See main.js. -->

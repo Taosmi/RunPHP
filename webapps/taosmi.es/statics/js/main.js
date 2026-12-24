@@ -1,4 +1,4 @@
-// The logo starts alone. The saying shows up a little later, and then the projects.
+// The logo starts alone and never moves. The saying shows up a little later, and then the projects.
 // Coming back from a project, everything is there from the start.
 var visit = performance.getEntriesByType('navigation')[0];
 var pace = visit && visit.type === 'back_forward' ? 0 : 1;
@@ -29,6 +29,5 @@ var saying = fetch('/v1/saying', { headers: { 'Content-Type': 'application/json'
 Promise.race([saying, wait(4000)])
     .then(function () { return wait(1800); })
     .then(function () {
-        document.body.classList.add('complete');
         show('projects');
     });
