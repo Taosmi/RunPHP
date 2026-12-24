@@ -43,13 +43,13 @@ h1, h2, p, figure, blockquote, pre {
     visibility: visible;
 }
 
-/* The logo, with the place and the proportions of the original image. */
+/* The logo, with the proportions of the original image. */
 h1 {
     aspect-ratio: 1419 / 300;
     flex: none;
-    margin: 158px auto 0;
+    margin: 208px auto 0;
     position: relative;
-    width: 74%;
+    width: 55%;
 }
 h1 img {
     height: auto;
@@ -77,7 +77,7 @@ blockquote {
 main {
     container-type: size;
     flex: 1 0 92px;
-    margin: clamp(18px, 100svh - 15.7vw - 403px, 80px) auto 0;
+    margin: clamp(18px, 100svh - 11.7vw - 453px, 80px) auto 0;
     max-height: 230px;
     max-width: 1000px;
     width: 74%;
@@ -195,12 +195,15 @@ h2 small {
 }
 /* On a phone, one project under another. */
 @media (max-width: 760px) {
+    h1 {
+        width: 74%;
+    }
     figure {
         height: calc(12px + 3lh);
     }
     main {
         flex-basis: 222px;
-        margin-top: clamp(8px, 100svh - 540px, 50px);
+        margin-top: clamp(8px, 100svh - 590px, 50px);
         max-height: 250px;
         width: min(300px, 100%);
     }
