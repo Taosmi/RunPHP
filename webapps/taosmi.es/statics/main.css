@@ -47,7 +47,7 @@ h1, h2, p, figure, blockquote, pre {
 h1 {
     aspect-ratio: 1419 / 300;
     flex: none;
-    margin: 258px auto 0;
+    margin: 158px auto 0;
     position: relative;
     width: 74%;
 }
@@ -84,10 +84,11 @@ main {
 }
 .projects {
     display: grid;
-    gap: 18px;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    grid-template-columns: repeat(3, auto);
     grid-template-rows: minmax(0, 1fr);
     height: 100%;
+    justify-content: center;
 }
 .project {
     align-items: center;
@@ -99,8 +100,9 @@ main {
     min-height: 0;
     text-decoration: none;
 }
-/* A circle that fades into the page. */
+/* A circle that fades into the page and floats, each one at its own pace. */
 .media {
+    animation: float 3s ease-in-out infinite alternate;
     aspect-ratio: 1;
     flex: none;
     height: 100%;
@@ -108,6 +110,18 @@ main {
     mask-image: radial-gradient(closest-side, #000 68%, transparent);
     overflow: hidden;
     transition: transform 0.4s ease;
+}
+.film .media {
+    animation-delay: -3s;
+    animation-duration: 3.6s;
+}
+.framework .media {
+    animation-delay: -1.5s;
+    animation-duration: 3.3s;
+}
+@keyframes float {
+    from { translate: 0 2px; }
+    to { translate: 0 -8px; }
 }
 .project:hover .media, .project:focus-visible .media {
     transform: scale(1.08);
@@ -153,6 +167,10 @@ h2 small {
 
 /* With enough room, the name goes under the circle. */
 @container (min-height: 170px) and (min-width: 700px) {
+    .projects {
+        gap: 14px;
+        grid-template-columns: repeat(3, 200px);
+    }
     .project {
         flex-direction: column;
         gap: 6px;
@@ -194,12 +212,17 @@ h2 small {
     .project {
         justify-content: start;
     }
+    @keyframes float {
+        from { translate: 0 1px; }
+        to { translate: 0 -4px; }
+    }
     h2 {
         font-size: 18px;
     }
 }
 @media (prefers-reduced-motion: reduce) {
     * {
+        animation: none !important;
         transition: none !important;
     }
 }

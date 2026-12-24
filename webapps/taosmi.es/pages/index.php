@@ -9,7 +9,7 @@
     <meta property="og:description" content="Los proyectos de Taosmi: Last Oportunity, Cloe &amp; Dropi, RunPHP.">
     <meta property="og:image" content="https://www.taosmi.es/webapps/taosmi.es/statics/imgs/brainTaosmiLogoBig.png">
     <link rel="icon" type="image/svg+xml" href="/webapps/taosmi.es/statics/imgs/brain.svg">
-    <link rel="stylesheet" href="/webapps/taosmi.es/statics/main.css?v=16">
+    <link rel="stylesheet" href="/webapps/taosmi.es/statics/main.css?v=17">
     <noscript><style>.later { opacity: 1; visibility: visible; }</style></noscript>
 </head>
 <body>
@@ -47,7 +47,7 @@
                     <p>Un corto en 3D hecho con Blender.</p>
                 </div>
             </a>
-            <a class="project" href="https://github.com/Taosmi/RunPHP">
+            <a class="project framework" href="https://github.com/Taosmi/RunPHP">
                 <div class="media">
                     <pre aria-hidden="true">class saying extends ApiController {
 
