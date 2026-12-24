@@ -73,11 +73,11 @@ blockquote {
     font-style: italic;
 }
 
-/* The projects take the room left under the saying. */
+/* The projects take the room left under the saying, a bit apart when the screen is tall enough. */
 main {
     container-type: size;
     flex: 1 0 92px;
-    margin: 18px auto 0;
+    margin: clamp(18px, 100svh - 15.7vw - 403px, 80px) auto 0;
     max-height: 230px;
     max-width: 1000px;
     width: 74%;
@@ -200,7 +200,7 @@ h2 small {
     }
     main {
         flex-basis: 222px;
-        margin-top: 8px;
+        margin-top: clamp(8px, 100svh - 540px, 50px);
         max-height: 250px;
         width: min(300px, 100%);
     }
