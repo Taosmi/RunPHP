@@ -5,234 +5,216 @@
     font-display: swap;
 }
 
-/* Registered, so they can change little by little. */
-@property --ground {
-    syntax: '<color>';
-    inherits: true;
-    initial-value: #ffffff;
-}
-@property --ink {
-    syntax: '<color>';
-    inherits: true;
-    initial-value: #12304a;
-}
-@property --line {
-    syntax: '<color>';
-    inherits: true;
-    initial-value: #4297d5;
-}
-
-/* The whole page takes the colours of the section on screen. */
-:root {
-    color-scheme: light;
-    --gutter: max(5vw, 24px);
-}
-body {
-    --ground: #ffffff;
-    --ink: #12304a;
-    --line: #4297d5;
-    transition: --ground 0.7s, --ink 0.7s, --line 0.7s;
-}
-body[data-scene='night'] {
-    --ground: #0b2540;
-    --ink: #eaf4fc;
-    --line: #55b0e8;
-}
-body[data-scene='sky'] {
-    --ground: #bfe1f6;
-    --ink: #0f2c46;
-    --line: #1f6cb0;
-}
-body[data-scene='blue'] {
-    --ground: #1c5c98;
-    --ink: #ffffff;
-    --line: #9ed4f7;
-}
-
 * {
     box-sizing: border-box;
     min-width: 0;
 }
+:root {
+    color-scheme: light;
+}
 body {
-    background: var(--ground);
-    color: var(--ink);
-    font: 18px/1.5 SegoeUINormal, 'Segoe UI', sans-serif;
+    align-content: center;
+    background: #fff;
+    color: #12304a;
+    display: grid;
+    font: 17px/1.45 SegoeUINormal, 'Segoe UI', sans-serif;
+    grid-template-columns: minmax(0, 1fr);
     margin: 0;
-    overflow-x: clip;
-    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 24px max(4vw, 20px);
 }
-img {
-    height: auto;
-    max-width: 100%;
-}
-h1, h2, p, figure, blockquote {
-    margin: 0;
-}
-h1, h2 {
+h1, h2, p, figure, blockquote, pre {
     font-weight: 400;
-}
-a {
-    color: inherit;
-    text-underline-offset: 0.2em;
+    margin: 0;
 }
 :focus-visible {
-    outline: 3px solid currentColor;
+    outline: 3px solid #4297d5;
     outline-offset: 3px;
 }
 
-/* The logo: both images have the same height. */
-.hero {
-    align-content: center;
+/* What shows up later: it opens its own space, so the logo moves up smoothly. */
+.later {
     display: grid;
-    justify-items: center;
-    min-height: 100vh;
-    min-height: 100svh;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 1s ease, opacity 1s ease 0.2s, visibility 0s 1s;
+    visibility: hidden;
 }
-.hero h1 {
+.later > * {
+    min-height: 0;
+    overflow: hidden;
+}
+.later.shown {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition-delay: 0s, 0.2s, 0s;
+    visibility: visible;
+}
+
+/* The logo: both images have the same height. It leaves room for the projects. */
+h1 {
     display: flex;
-    gap: 1.3vw;
+    gap: 1.8%;
     line-height: 0;
+    margin: 0 auto;
+    transition: width 1s ease;
     width: 74vw;
 }
-.hero h1 img {
-    flex: 4639 1 0;
+.complete h1 {
+    width: min(74vw, 96vh);
 }
-.hero h1 .brain {
+h1 img {
+    flex: 4639 1 0;
+    height: auto;
+}
+h1 .brain {
     flex-grow: 933;
 }
-.saying {
-    margin-top: 50px;
-    max-width: min(30em, 44vw);
+figure {
+    margin: 0 auto;
+    max-width: 38em;
+    padding-top: 26px;
     text-align: center;
 }
-.saying blockquote {
+blockquote {
     font-style: italic;
 }
 
-/* The line that leaves the brain and goes through the projects. */
-#trace {
-    height: 100%;
-    left: 0;
-    pointer-events: none;
-    position: absolute;
-    top: 0;
+/* The projects. */
+.cards {
+    display: grid;
+    gap: 26px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0 auto;
+    max-width: 1200px;
+    /* Room for the card that rises and for the focus outline. */
+    padding: 36px 6px 6px;
     width: 100%;
 }
-#trace path {
-    fill: none;
-    stroke: var(--line);
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: var(--trace, 9px);
+.card {
+    border-radius: 14px;
+    color: var(--ink);
+    background: var(--ground);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    text-decoration: none;
+    transition: transform 0.25s;
 }
-
-/* The projects, one per screen. */
-section {
-    align-items: center;
-    display: grid;
-    gap: 40px 7vw;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    min-height: 100vh;
-    min-height: 100svh;
-    padding: 90px var(--gutter);
-    position: relative;
+.card:hover {
+    transform: translateY(-6px);
 }
-section:nth-child(odd) .media {
-    order: 1;
+.night {
+    --ground: #0b2540;
+    --ink: #eaf4fc;
+}
+.sky {
+    --ground: #bfe1f6;
+    --ink: #0f2c46;
+}
+.blue {
+    --ground: #1c5c98;
+    --ink: #fff;
 }
 .media {
-    display: grid;
-    justify-items: center;
-}
-/* The images are cut by the edge of the window. */
-.wide {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-}
-.wide:nth-child(odd) {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-}
-.wide .media {
-    margin-left: calc(var(--gutter) * -1);
-}
-.wide:nth-child(odd) .media {
-    margin-left: 0;
-    margin-right: calc(var(--gutter) * -1);
+    container-type: inline-size;
+    flex: none;
+    height: clamp(120px, 25vh, 280px);
+    overflow: hidden;
 }
 .media img {
-    border-radius: 0 14px 14px 0;
-    max-height: 78vh;
+    display: block;
+    height: 100%;
     object-fit: cover;
     width: 100%;
 }
-.wide:nth-child(odd) .media img {
-    border-radius: 14px 0 0 14px;
+.night img {
+    object-position: 50% 75%;
+}
+pre {
+    align-content: center;
+    background: #123f6b;
+    color: #fff;
+    font: 10px/1.5 ui-monospace, Consolas, Menlo, monospace;
+    font-size: max(8px, 2.6cqi);
+    height: 100%;
+    overflow: hidden;
+    padding: 0 16px;
+}
+.text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px 22px 20px;
 }
 h2 {
-    font-size: clamp(42px, 5.6vw, 84px);
-    line-height: 1;
-    overflow-wrap: break-word;
+    font-size: 28px;
+    line-height: 1.15;
 }
 h2 small {
     display: block;
-    font-size: 0.5em;
-    font-weight: 400;
-    line-height: 1.15;
-    margin-top: 0.25em;
+    font-size: 17px;
+    line-height: 1.3;
 }
-.text p {
-    font-size: clamp(18px, 1.6vw, 22px);
-    margin-top: 20px;
-    max-width: 30em;
-}
-pre {
-    background: #123f6b;
-    border-radius: 10px;
-    color: #fff;
-    font: 14px/1.6 ui-monospace, Consolas, Menlo, monospace;
-    margin: 0;
-    max-width: 100%;
-    overflow-x: auto;
-    padding: 24px;
+.more {
+    margin-top: auto;
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
-footer {
-    padding: 72px var(--gutter) 48px;
-    position: relative;
-    text-align: center;
-}
-
-@media (max-width: 640px) {
-    .hero h1 {
-        width: calc(100vw - var(--gutter) * 2);
+/* On a phone, each project is a row. */
+@media (max-width: 760px) {
+    body {
+        font-size: 16px;
+        padding-block: 20px;
     }
-    .saying {
-        margin-top: 72px;
-        max-width: calc(100vw - var(--gutter) * 2);
+    h1, .complete h1 {
+        width: 100%;
     }
-    section {
-        align-content: center;
-        gap: 56px;
+    figure {
+        padding-top: 22px;
+    }
+    .cards {
+        gap: 12px;
         grid-template-columns: minmax(0, 1fr);
-        padding-block: 72px;
+        padding-top: 24px;
     }
-    section .media, section:nth-child(odd) .media {
-        order: 0;
+    .card {
+        flex-direction: row;
     }
-    .wide, .wide:nth-child(odd) {
-        grid-template-columns: minmax(0, 1fr);
+    .media {
+        height: auto;
+        min-height: 116px;
+        position: relative;
+        width: 32%;
     }
-    .wide .media, .wide:nth-child(odd) .media {
-        margin-inline: calc(var(--gutter) * -1);
+    .media > * {
+        inset: 0;
+        position: absolute;
     }
-    .media img, .wide:nth-child(odd) .media img {
-        border-radius: 0;
+    .sky img {
+        object-position: 27% 50%;
     }
-    pre {
-        padding: 18px;
+    .text {
+        gap: 4px;
+        justify-content: center;
+        padding: 12px 16px;
+    }
+    h2 {
+        font-size: 22px;
+    }
+    h2 small, .text p {
+        font-size: 15px;
+        line-height: 1.3;
+    }
+    .more {
+        display: none;
     }
 }
 @media (prefers-reduced-motion: reduce) {
-    body {
-        transition: none;
+    * {
+        transition: none !important;
     }
 }
