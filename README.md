@@ -16,7 +16,7 @@ Este repositorio incluye también la web [taosmi.es](https://www.taosmi.es), hec
 
 ## Añadir un proyecto a la web
 
-Copia un `<a class="project">` de `webapps/taosmi.es/pages/index.php` y cambia el enlace, los textos y la imagen. En `statics/main.css`, las clases `game` y `film` eligen qué parte de la imagen se ve en el círculo. La fila está pensada para tres proyectos: si añades más, cambia también `grid-template-columns` (y `grid-template-rows` para el móvil).
+Copia un `<a class="project">` de `webapps/taosmi.es/pages/index.php` y cambia el enlace, los textos y la imagen. En `statics/main.css`, las clases `game` y `film` eligen qué parte de la imagen se ve en el círculo. `--progress`, de 0 a 100, es la parte del anillo que se rellena. Si el proyecto está terminado, ponle también la clase `done` y la etiqueta "Done"; si no, "WIP". Caben unos cinco proyectos en el ordenador y tres en el móvil sin hacer scroll.
 
 Los ficheros de `pages/` son HTML sin PHP. Lo que cambia, como la cita, lo pide `statics/js/main.js` a la API.
 
