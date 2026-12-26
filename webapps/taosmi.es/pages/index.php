@@ -29,7 +29,7 @@
     <main class="later" id="projects">
         <!-- One link per project. --progress is how much of the ring is filled, and the class game or film places the image. -->
         <div class="projects">
-            <a class="project game" style="--progress: 50" href="#">
+            <a class="project game" style="--progress: 15" href="#">
                 <div class="ring">
                     <div class="media">
                         <img src="/webapps/taosmi.es/statics/imgs/last-oportunity.webp" alt="Un caballero junto a una caravana y un enemigo con una antorcha que lo persigue, en pixel art" width="900" height="640">
@@ -41,7 +41,7 @@
                     <p>Un videojuego hecho con Godot.</p>
                 </div>
             </a>
-            <a class="project film" style="--progress: 50" href="#">
+            <a class="project film" style="--progress: 25" href="#">
                 <div class="ring">
                     <div class="media">
                         <img src="/webapps/taosmi.es/statics/imgs/cloe-dropi.webp" alt="Cloe y Dropi, con una linterna, en un aula de noche" width="1500" height="627">
