@@ -43,11 +43,12 @@ h1, h2, p, figure, blockquote, pre {
     visibility: visible;
 }
 
-/* The logo, with the proportions of the original image. */
+/* The logo, with the proportions of the original image. At most, the brain is 185 x 198 and the text 742 x 160. */
 h1 {
     aspect-ratio: 1419 / 300;
     flex: none;
     margin: 208px auto 0;
+    max-width: 930px;
     position: relative;
     width: 55%;
 }
@@ -73,19 +74,20 @@ blockquote {
     font-style: italic;
 }
 
-/* The projects take the room left under the saying, a bit apart when the screen is tall enough. */
+/* The projects take the room left under the saying, well apart when the screen is tall enough. */
 main {
     container-type: size;
-    flex: 1 0 92px;
-    margin: clamp(18px, 100svh - 11.7vw - 453px, 80px) auto 0;
-    max-height: 230px;
-    max-width: 1000px;
-    width: 74%;
+    flex: 1 0 100px;
+    margin: clamp(18px, 100svh - min(11.7vw, 197px) - 484px, 110px) auto 0;
+    max-height: 250px;
+    max-width: 1300px;
+    width: calc(100% - 24px);
 }
 .projects {
     display: grid;
-    gap: 28px;
-    grid-template-columns: repeat(3, auto);
+    gap: 24px;
+    grid-auto-columns: auto;
+    grid-auto-flow: column;
     grid-template-rows: minmax(0, 1fr);
     height: 100%;
     justify-content: center;
@@ -96,26 +98,33 @@ main {
     color: inherit;
     display: flex;
     gap: 14px;
-    justify-content: center;
     min-height: 0;
     text-decoration: none;
 }
-/* A circle that fades into the page and floats, each one at its own pace. */
-.media {
+/* The ring tells how far the project is: --progress goes from 0 to 100. */
+.ring {
     animation: float 3s ease-in-out infinite alternate;
     aspect-ratio: 1;
     flex: none;
-    height: 100%;
+    height: calc(100% - 12px);
     max-height: 116px;
-    mask-image: radial-gradient(closest-side, #000 68%, transparent);
-    overflow: hidden;
+    position: relative;
     transition: transform 0.4s ease;
 }
-.film .media {
+.ring::before {
+    background: conic-gradient(#3a9fd8 calc(var(--progress) * 1%), #d6e8f6 0);
+    border-radius: 50%;
+    content: '';
+    inset: 0;
+    mask-image: radial-gradient(closest-side, transparent calc(100% - 3.5px), #000 calc(100% - 3px));
+    position: absolute;
+}
+/* Each one floats at its own pace. */
+.project:nth-child(3n + 2) .ring {
     animation-delay: -3s;
     animation-duration: 3.6s;
 }
-.framework .media {
+.project:nth-child(3n) .ring {
     animation-delay: -1.5s;
     animation-duration: 3.3s;
 }
@@ -123,8 +132,16 @@ main {
     from { translate: 0 2px; }
     to { translate: 0 -8px; }
 }
-.project:hover .media, .project:focus-visible .media {
-    transform: scale(1.08);
+.project:hover .ring, .project:focus-visible .ring {
+    transform: scale(1.06);
+}
+/* The picture fades before it reaches the ring. */
+.media {
+    container-type: size;
+    inset: 6.5%;
+    mask-image: radial-gradient(closest-side, #000 70%, transparent);
+    overflow: hidden;
+    position: absolute;
 }
 .media > * {
     display: block;
@@ -142,12 +159,40 @@ main {
 .film img {
     object-position: 22% 50%;
 }
-pre {
-    align-content: center;
+.braces {
     background: #1c5c98;
     color: #fff;
-    font: 7px/1.5 ui-monospace, Consolas, Menlo, monospace;
-    padding-left: 16%;
+    font-size: 40cqh;
+    line-height: 92cqh;
+    text-align: center;
+}
+.status {
+    background: #fff;
+    border: 1.5px solid #2b73ad;
+    border-radius: 99px;
+    bottom: -11px;
+    color: #2b73ad;
+    font-size: 13px;
+    left: 50%;
+    line-height: 20px;
+    padding: 0 10px;
+    position: absolute;
+    transform: translateX(-50%);
+    white-space: nowrap;
+}
+.done .status {
+    background: #2b73ad;
+    color: #fff;
+}
+.done .status::before {
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    content: '';
+    display: inline-block;
+    height: 9px;
+    margin: 0 7px 1px 2px;
+    transform: rotate(45deg);
+    width: 5px;
 }
 h2 {
     font-size: 20px;
@@ -166,33 +211,24 @@ h2 small {
 }
 
 /* With enough room, the name goes under the circle. */
-@container (min-height: 170px) and (min-width: 700px) {
+@container (min-height: 185px) and (min-width: 700px) {
     .projects {
         gap: 14px;
-        grid-template-columns: repeat(3, 200px);
+        grid-auto-columns: minmax(0, 220px);
     }
     .project {
         flex-direction: column;
-        gap: 6px;
-        justify-content: start;
+        gap: 16px;
     }
-    .media {
-        height: calc(100% - 66px);
-        max-height: none;
+    .ring {
+        height: calc(100% - 78px);
+        max-height: 168px;
     }
     .text {
         text-align: center;
     }
-    pre {
-        font-size: 8px;
-    }
 }
 
-@media (max-width: 1100px) {
-    main {
-        width: calc(100% - 24px);
-    }
-}
 /* On a phone, one project under another. */
 @media (max-width: 760px) {
     h1 {
@@ -202,18 +238,22 @@ h2 small {
         height: calc(12px + 3lh);
     }
     main {
-        flex-basis: 222px;
-        margin-top: clamp(8px, 100svh - 590px, 50px);
-        max-height: 250px;
-        width: min(300px, 100%);
+        flex-basis: 260px;
+        margin-top: clamp(8px, 100svh - 620px, 50px);
+        max-height: 300px;
+        width: min(310px, 100%);
     }
     .projects {
         gap: 6px;
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: repeat(3, minmax(0, 1fr));
+        grid-auto-flow: row;
+        grid-auto-rows: minmax(0, 1fr);
+        grid-template-rows: none;
+        justify-content: stretch;
     }
-    .project {
-        justify-content: start;
+    .status {
+        font-size: 12px;
+        line-height: 17px;
+        padding: 0 8px;
     }
     @keyframes float {
         from { translate: 0 1px; }
