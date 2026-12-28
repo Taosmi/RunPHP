@@ -180,20 +180,6 @@ main {
     transform: translateX(-50%);
     white-space: nowrap;
 }
-.done .status {
-    background: #2b73ad;
-    color: #fff;
-}
-.done .status::before {
-    border: solid #fff;
-    border-width: 0 2px 2px 0;
-    content: '';
-    display: inline-block;
-    height: 9px;
-    margin: 0 7px 1px 2px;
-    transform: rotate(45deg);
-    width: 5px;
-}
 h2 {
     font-size: 20px;
     line-height: 1.2;
